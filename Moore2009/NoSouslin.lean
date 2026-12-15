@@ -6,6 +6,7 @@ Authors: Farzan Ahmed Hossain
 module
 
 public import Moore2009.Defs
+public import Moore2009.Souslin.Line
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.LineTree
 public import PaperLib.Topology.Order.SuslinLine.Defs
 
@@ -48,7 +49,12 @@ def HasSouslinSuborder (L : Type u) [LinearOrder L] : Prop :=
 suborder. -/
 theorem fact_2_4 {C : Type u} [LinearOrder C] (hC : IsCountryman C) :
     ¬ HasSouslinSuborder C := by
-  sorry
+  rintro ⟨S, hS⟩
+  let _ : TopologicalSpace S := Preorder.topology S
+  have hSc : ¬ S.Countable := fun h ↦ by
+    have := hS.uncountable
+    exact not_countable h.to_subtype
+  exact Souslin.false_of_isSuslinLine hS (hC.subtype S hSc) (OrderIso.refl S).toOrderEmbedding
 
 /-- **Fact 2.4** (Moore 2009; ZFC), tree form: if `C` is Countryman, `T_C` is the tree of Moore §2
 (built from an enumeration `ι : C ≃ ω₁` and a club `E` with the bound of Fact 2.2, in its corrected
@@ -75,6 +81,12 @@ theorem fact_2_4_iff {A : Type u} [LinearOrder A] (hA : Order.IsAronszajnLine A)
 suborder of `A` contains a copy of `C`, then `A` does not contain a Souslin suborder. -/
 theorem not_hasSouslinSuborder_of_hypH {A C : Type u} [LinearOrder A] [LinearOrder C]
     (hC : IsCountryman C) (hH : HypH A C) : ¬ HasSouslinSuborder A := by
-  sorry
+  rintro ⟨S, hS⟩
+  let _ : TopologicalSpace S := Preorder.topology S
+  have hSc : ¬ S.Countable := fun h ↦ by
+    have := hS.uncountable
+    exact not_countable h.to_subtype
+  obtain ⟨g⟩ := hH S hSc
+  exact Souslin.false_of_isSuslinLine hS hC g
 
 end Moore2009
