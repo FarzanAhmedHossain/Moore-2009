@@ -32,14 +32,7 @@ rev = "f23518521cb557ac34d77b3c5c403482024f436a"
 subDir = "journals/martinez-ranero-wqo-aronszajn-lines-2011"
 
 # The verified formalization: the root module and its import closure (`Moore2009.Paper` and every
-# item file). `Moore2009/Open/` is deliberately not in it.
+# item file).
 [[lean_lib]]
 name = "Moore2009"
 roots = ["Moore2009"]
-
-# Statements that are not yet proved (each contains a `sorry`; see its module docstring). Not a
-# default target, and not imported by the verified library.
-[[lean_lib]]
-name = "Moore2009Open"
-roots = ["Moore2009.Open.Orientation"]
-leanOptions = { warningAsError = false }

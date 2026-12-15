@@ -50,12 +50,20 @@ The proof here is split accordingly.
   via minimality of Countryman lines (`Univ.mooreMinimality`): a Countryman `C ⊕ D` embeds into
   its uncountable suborder `D`. Conversely the basis clause gives the orientation lemma
   (`Moore2009.isCountryman_sumLex_or_sumLex_orderDual_iff`), so the orientation lemma is
-  exactly the missing input. It is Todorčević's `MA_ℵ₁` basis theorem for Countryman lines
-  (Moore points to *Walks on ordinals*, 2.1.12, for the analogous argument); it is not proved in
-  Moore's paper, nor in the MR package (which has the basis clause only under PFA). **It is not
-  proved here**: this file takes it as an explicit hypothesis (`Moore2009.CountrymanOrientation`),
-  proves it under PFA (`Moore2009.countrymanOrientation_of_pfa`), and states its `MA_ℵ₁` form,
-  with a `sorry`, in `Moore2009/Open/Orientation.lean` (outside the index's import closure).
+  exactly the missing input.
+* **The orientation lemma does not follow from `MA_ℵ₁`.** It was claimed in Todorčević's *Walks
+  on ordinals* (Corollary 2.1.13), which Moore's Theorem 1.1 relies on, but it is consistent with
+  `MA_ℵ₁` that there are `2^ℵ₁` pairwise far Countryman lines (no uncountable suborder of one is
+  isomorphic or reverse isomorphic to a suborder of another): J. T. Moore and S. Todorčević,
+  *Forcing axioms and the structure theory of Aronszajn trees*, arXiv:2610.05574, Theorem 4.3(2)
+  and Remark 4.4 (which notes that this contradicts Theorem 1.1 as printed and that the paper's
+  proofs establish minimality of Countryman lines); independently L. Polymeris, *Countryman basis
+  and club-isomorphisms under MA(ω₁)*, arXiv:2610.05582, Theorem A. So Theorem 1.1 as printed is
+  not a theorem of `MA_ℵ₁` (given the consistency of ZFC), and no `MA_ℵ₁`-only form is stated
+  here. The orientation holds under `MA_ℵ₁` plus "any two normal Aronszajn trees are club
+  isomorphic" (both papers), in particular under PFA. This file takes it as an explicit
+  hypothesis (`Moore2009.CountrymanOrientation`) and proves it under PFA
+  (`Moore2009.countrymanOrientation_of_pfa`).
 
 * `Moore2009.CountrymanOrientation`: the orientation lemma, as a proposition;
   `Moore2009.countrymanOrientation_of_pfa`: it holds under PFA.
@@ -110,7 +118,7 @@ theorem isCountryman_sumLex_of_orderEmbedding {C D : Type u} [LinearOrder C] [Li
 
 /-- Under `MA_ℵ₁`, the orientation lemma is equivalent to the basis clause of **Theorem 1.1**
 for the pair `C`, `D`: so the orientation input that the paper's sketch leaves implicit is
-exactly the basis clause (Todorčević's `MA_ℵ₁` theorem), no more and no less. -/
+exactly the basis clause, no more and no less. -/
 theorem isCountryman_sumLex_or_sumLex_orderDual_iff
     (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
     {C D : Type u} [LinearOrder C] [LinearOrder D] (hD : IsCountryman D) :
@@ -126,14 +134,13 @@ theorem isCountryman_sumLex_or_sumLex_orderDual_iff
     · exact Or.inr (isCountryman_sumLex_of_orderEmbedding hD.orderDual
         ((OrderIso.dualDual C).toOrderEmbedding.trans f.dual))
 
-/-- The orientation lemma used to repair the proof of **Theorem 1.1** (Todorčević; `MA_ℵ₁`), as a
-proposition: for all Countryman lines `C` and `D` in `Type u`, the lexicographic sum `C ⊕ D` or
-the lexicographic sum `C ⊕ (−D)` is Countryman. By `isCountryman_sumLex_or_sumLex_orderDual_iff`
+/-- The orientation lemma used to repair the proof of **Theorem 1.1**, as a proposition: for
+all Countryman lines `C` and `D` in `Type u`, the lexicographic sum `C ⊕ D` or the
+lexicographic sum `C ⊕ (−D)` is Countryman. By `isCountryman_sumLex_or_sumLex_orderDual_iff`
 it is equivalent under `MA_ℵ₁` to the basis clause of Theorem 1.1. It is the input Moore's sketch
-leaves implicit (see the module docstring). Its derivation from `MA_ℵ₁` is **not proved** in this
-library: it is stated, with a `sorry`, in `Moore2009/Open/Orientation.lean`, which is outside
-the import closure of `Moore2009.Paper`. Here it is an explicit hypothesis. It holds under PFA
-(`countrymanOrientation_of_pfa`). -/
+leaves implicit (see the module docstring). It is **not** a consequence of `MA_ℵ₁`
+(Moore–Todorčević, arXiv:2610.05574, Remark 4.4; Polymeris, arXiv:2610.05582), so here it is an
+explicit hypothesis. It holds under PFA (`countrymanOrientation_of_pfa`). -/
 def CountrymanOrientation : Prop :=
   ∀ (C D : Type u) [LinearOrder C] [LinearOrder D], IsCountryman C → IsCountryman D →
     IsCountryman (C ⊕ₗ D) ∨ IsCountryman (C ⊕ₗ Dᵒᵈ)

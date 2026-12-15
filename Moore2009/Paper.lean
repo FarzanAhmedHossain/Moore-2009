@@ -45,10 +45,9 @@ theorem, claim and remark of the paper, in the order of the paper, and for each 
   (metamathematical remarks, open questions), or
 * marks it **PARTIAL**, saying exactly which part is proved and which is not.
 
-Everything in the import closure of this module is free of `sorry`. The one statement that is
-not proved (the `MA_ℵ₁` orientation lemma behind Theorem 1.1) is a named hypothesis
-(`Moore2009.CountrymanOrientation`); its open `MA_ℵ₁` form is in `Moore2009/Open/Orientation.lean`,
-which this module does not import.
+Everything in the import closure of this module is free of `sorry`. The orientation lemma
+behind Theorem 1.1 is a named hypothesis (`Moore2009.CountrymanOrientation`): it is consistently
+false under `MA_ℵ₁` (see the Theorem 1.1 entry), so Theorem 1.1 as printed is not provable.
 
 ## Conventions (bridges to the MR package and PaperLib)
 
@@ -120,16 +119,18 @@ theorem countable_of_embeds_both {C : Type u} [LinearOrder C] (hC : IsCountryman
 /-! * §1 (ZFC): "the Aronszajn lines cannot have a single element basis": see
   `Moore2009/Bookkeeping.lean` (`not_exists_one_element_basis`).
 * §1, remark "Theorem 1.1 is a strong form of [21, 2.1.12]": a citation (N/A).
-* **Theorem 1.1** (`MA_ℵ₁`), **PARTIAL**: see `Moore2009/Thm11.lean`. Moore's sketch has an
-  orientation gap (Lemma 3.6 needs `C ↪o A`; nothing supplies it).
+* **Theorem 1.1** (`MA_ℵ₁`), **proved-corrected** (erratum): see `Moore2009/Thm11.lean`. Moore's
+  sketch has an orientation gap (Lemma 3.6 needs `C ↪o A`; nothing supplies it), and the printed
+  statement is consistently false under `MA_ℵ₁` (Moore–Todorčević, arXiv:2610.05574, Theorem
+  4.3(2), Remark 4.4; Polymeris, arXiv:2610.05582, Theorem A).
   - Proved from `MA_ℵ₁` alone: `theorem_1_1_of_orderEmbedding` (the isomorphism, given
     `C ↪o A`).
   - Proved from `MA_ℵ₁` plus the orientation lemma `hO : CountrymanOrientation` (for Countryman
     `C`, `D`: `C ⊕ D` or `C ⊕ (−D)` is Countryman): `theorem_1_1` and `theorem_1_1_basis`.
     Under `MA_ℵ₁` the orientation lemma is equivalent to the basis clause
-    (`isCountryman_sumLex_or_sumLex_orderDual_iff`); it is Todorčević's `MA_ℵ₁` basis theorem,
-    not proved in the paper. **Open**: its derivation from `MA_ℵ₁`
-    (`Moore2009/Open/Orientation.lean`, not imported here).
+    (`isCountryman_sumLex_or_sumLex_orderDual_iff`). It was claimed in *Walks on ordinals*
+    2.1.13 but does not follow from `MA_ℵ₁` (references above); it follows from `MA_ℵ₁` plus
+    club isomorphism of normal Aronszajn trees, in particular from PFA.
   - Proved under PFA, unconditionally: `countrymanOrientation_of_pfa`, `theorem_1_1_of_pfa`.
 * Footnote 1: without "non stationary" Theorem 1.1 fails (Baumgartner [2]): a result of another
   paper, not formalized (N/A).

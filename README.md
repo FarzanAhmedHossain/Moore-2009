@@ -21,10 +21,9 @@ does one of three things:
 
 Everything imported by `Moore2009/Paper.lean` (the default target `Moore2009`) is free of
 `sorry`, and every theorem in it depends only on the axioms `propext`, `Classical.choice` and
-`Quot.sound`. One item is **partial**: Theorem 1.1 is proved from `MA_ℵ1` plus an explicitly
-named orientation hypothesis, and unconditionally under PFA. The missing `MA_ℵ1` lemma is stated
-with a `sorry` in `Moore2009/Open/Orientation.lean`, which lives in the separate, non-default
-library `Moore2009Open` and is not imported by the index.
+`Quot.sound`. There are no `sorry`s anywhere in the repository. Theorem 1.1 is proved in corrected
+form: from `MA_ℵ1` plus an explicitly named orientation hypothesis, and unconditionally under PFA.
+As printed (from `MA_ℵ1` alone) it is consistently false; see the errata.
 
 Proofs follow Moore 2009 unless noted in the table or in the files' docstrings. Many items reuse
 the MR package's proofs.
@@ -46,7 +45,7 @@ proof is wrong; the corrected form is proved); **replaced** (explained); **N/A**
 | §1: no uncountable order embeds into C and −C | ZFC | Paper `countable_of_embeds_both` | proved |
 | §1: no one-element basis | ZFC | `Bookkeeping.lean`: `not_exists_one_element_basis` | proved |
 | Theorem 1.1: isomorphism given C ↪ A | MA_ℵ1 | `Thm11.lean`: `theorem_1_1_of_orderEmbedding` | proved |
-| Theorem 1.1: full statement and basis clause | MA_ℵ1 | `Thm11.lean`: `theorem_1_1`, `theorem_1_1_basis` (hypothesis `CountrymanOrientation`); `theorem_1_1_of_pfa`, `countrymanOrientation_of_pfa` | **partial**: proved from MA_ℵ1 + orientation lemma, and under PFA; orientation lemma from MA_ℵ1 **open** (`Open/Orientation.lean`) |
+| Theorem 1.1: full statement and basis clause | MA_ℵ1 | `Thm11.lean`: `theorem_1_1`, `theorem_1_1_basis` (hypothesis `CountrymanOrientation`); `theorem_1_1_of_pfa`, `countrymanOrientation_of_pfa` | **proved-corrected** (erratum): proved from MA_ℵ1 + orientation hypothesis, and under PFA; false as printed (consistently, under MA_ℵ1) |
 | ζ_C, η_C (defs) | — | `MooreZeta`, `MooreEta` | proved (defs) |
 | Theorem 1.2 | PFA | Paper `theorem_1_2` | proved |
 | η_C is Aronszajn | ZFC | Paper `isAronszajnLine_mooreEta` | proved |
@@ -69,7 +68,7 @@ proof is wrong; the corrected form is proved); **replaced** (explained); **N/A**
 | Definition 3.5; elementary ordinals; Q is c.c.c. | (H) | `Lemma34.lean`: `IsFastEnough`, `IsElementaryOrdinal`, `exists_club_isElementaryOrdinal`, `hasCCC_of_isFastEnough` | proved ("disjoint" read as disjoint supports) |
 | Lemma 3.6 | ZFC | `Lemma34.lean`: `lemma_3_6` | proved |
 | Club E_q fast enough for a sequence | (H) | `Lemma34.lean`: `exists_club_isFastEnoughFor` | proved |
-| "A, C Countryman: MA_ℵ1 + Lemma 3.10 give Thm 1.1" | MA_ℵ1 | `Thm11.lean` | partial (see Theorem 1.1) |
+| "A, C Countryman: MA_ℵ1 + Lemma 3.10 give Thm 1.1" | MA_ℵ1 | `Thm11.lean` | proved-corrected (see Theorem 1.1) |
 | Remark: Baumgartner's club forcing gives fast clubs | — | — | N/A (alternative method, not formalized) |
 | Lemma 3.7, Remark 3.8, Δ-equivalence, Claim 3.9 | V[G] | Paper `embed_of_hypH` (`Univ.embedOfH`) | replaced (generic extensions are not expressible; one PFA application with side conditions instead) |
 | Lemma 3.10 | ZFC | `Lemma310.lean`: `lemma_3_10_dom`, `lemma_3_10_range`, `lemma_3_10` | proved (ZFC form: every club below some E0) |
@@ -94,7 +93,12 @@ proof is wrong; the corrected form is proved); **replaced** (explained); **N/A**
   one used for `T_A`) is `min(E ∖ (min(α, β) + 1))`.
 - **Theorem 1.1, orientation gap**: the sketch applies Lemma 3.6, which needs `C` to embed into
   `A`; nothing in the paper supplies this (for `A ≅ −C` the poset need not be c.c.c.). The gap is
-  exactly the `MA_ℵ1` basis clause (`isCountryman_sumLex_or_sumLex_orderDual_iff`).
+  exactly the `MA_ℵ1` basis clause (`isCountryman_sumLex_or_sumLex_orderDual_iff`). That
+  clause (claimed in Todorčević's *Walks on ordinals*, 2.1.13) does not follow from `MA_ℵ1`: it is
+  consistent with `MA_ℵ1` that there are `2^ℵ1` pairwise far Countryman lines (J. T. Moore and
+  S. Todorčević, arXiv:2610.05574, Theorem 4.3(2) and Remark 4.4; L. Polymeris, arXiv:2610.05582,
+  Theorem A). So Theorem 1.1 as printed is not provable from `MA_ℵ1`; it holds under `MA_ℵ1` plus
+  club isomorphism of normal Aronszajn trees, in particular under PFA.
 - **Standard form** (proof of Lemma 3.4): false for arbitrary uncountable sequences of disjoint
   conditions; true for sequences respecting a club, which is how it is used.
 - **Lemma 3.11**: the printed conclusion is trivially satisfied by `C0 = C`; the proof only
@@ -102,13 +106,6 @@ proof is wrong; the corrected form is proved); **replaced** (explained); **N/A**
   The repair uses `C ×ₗ C ≃o C`.
 - **Proposition 6.1**: "bi-embeddable with `C`" in the first alternative is a misprint for
   `η_C` (`η_C` itself is a counterexample to the printed form).
-
-## Open items
-
-- `Moore2009/Open/Orientation.lean`, `countrymanOrientation_of_ma`: under `MA_ℵ1`, for
-  Countryman `C`, `D`, `C ⊕ D` or `C ⊕ (−D)` is Countryman. This is equivalent under `MA_ℵ1` to
-  the basis clause of Theorem 1.1 and is not proved in the paper. With it, `theorem_1_1_ma` and
-  `theorem_1_1_basis_ma` in the same file would be unconditional.
 
 ## Building
 
@@ -119,7 +116,6 @@ This needs the toolchain in `lean-toolchain` (Lean v4.36.0) and the two dependen
 ```sh
 lake exe cache get   # Mathlib cache, if available
 lake build Moore2009          # the verified library (warnings are errors)
-lake build Moore2009Open      # optional: the open statement (reports one `sorry`)
 ```
 
 To check a single file, run `lake env lean Moore2009/<File>.lean`.
