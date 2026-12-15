@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "countryman_iso_of_embedding_of_MA",
+    "countryman_basis_of_MA_clubIso",
+    "countryman_iso_or_reverse_of_MA_clubIso",
+    "countryman_iso_or_reverse_of_PFA",
+    "normal_aronszajn_trees_clubIso_of_PFA",
+    "countryman_lexSquare_iso_of_MA",
+    "non_countryman_contains_countryman_and_reverse",
+    "aronszajn_has_aleph1Dense_nonStationary",
+    "exists_aleph1Dense_nonStationary_countryman",
+    "countryman_no_souslin_suborder",
+    "no_kurepa_tree_of_PFA"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

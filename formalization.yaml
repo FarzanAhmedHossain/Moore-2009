@@ -1,0 +1,361 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml).
+version: v0.4
+
+project:
+  name: >-
+    Moore's universal Aronszajn line paper (2009): Theorem 1.1 on Countryman lines (corrected),
+    Theorem 1.3, Facts 2.3 and 2.4, Lemma 3.11 (corrected), no Kurepa trees under PFA
+  description: >-
+    Mathlib-only statements, checked with comparator, of results of J. T. Moore, "A universal
+    Aronszajn line" (Math. Res. Lett. 16 (2009), 121-131) other than its Theorem 1.2, proved in
+    Lean 4 in the Moore2009 library of this repository on top of the Martinez-Ranero package of
+    FarzanAhmedHossain/formal-papers-2011 and PaperLib (both vendored). Theorem 1.1 (any two
+    aleph_1-dense non-stationary Countryman lines are isomorphic or reverse isomorphic): its
+    isomorphism half (if one embeds into the other they are isomorphic) from MA(aleph_1) alone; the
+    full statement and its basis clause (for Countryman lines C and D, C or its reverse embeds into
+    D) from MA(aleph_1) together with the hypothesis that any two normal Aronszajn trees are club
+    isomorphic; and the full statement under PFA. As printed, from MA(aleph_1) alone, Theorem 1.1
+    is not provable: Moore-Todorcevic and Polymeris (arXiv 2610.05574, 2610.05582) show that its
+    basis clause consistently fails under MA(aleph_1), and the added hypothesis is the one proposed
+    by Polymeris and by Krueger-Martinez Mendoza (arXiv 2607.23757). Also: PFA implies that any two
+    normal Aronszajn trees are club isomorphic (a classical consequence of PFA, not a result of the
+    paper); Lemma 3.11 in corrected form (MA(aleph_1): such a Countryman line C is isomorphic to
+    its lexicographic square); Theorem 1.3 (PFA: an Aronszajn line that is not Countryman contains
+    copies of C and of its reverse, for every Countryman line C); Fact 2.3 (ZFC: every Aronszajn
+    line has an uncountable aleph_1-dense non-stationary suborder); the existence in ZFC of an
+    aleph_1-dense non-stationary Countryman line (so the hypotheses of Theorem 1.1 are
+    satisfiable); Fact 2.4 (ZFC: a Countryman line has no Souslin suborder); and that there are no
+    Kurepa trees under PFA (via Moore's remark that the conclusion of Theorem 4.2 excludes them).
+    Moore's Theorem 1.2 and Proposition 6.1 are registered with the related entry
+    FarzanAhmedHossain/aronszajn-lines-lean and are not restated here. PFA, MA(aleph_1),
+    properness, Aronszajn and Countryman lines, aleph_1-density, non-stationarity, Aronszajn,
+    normal and Kurepa trees, club isomorphism and Souslin lines are defined in the trusted
+    Mathlib-only layer as copies of the library definitions. All theorems depend only on propext,
+    Classical.choice and Quot.sound.
+  authors:
+    - Farzan Ahmed Hossain
+  license: Apache-2.0
+  responsible_maintainers:
+    - Farzan Ahmed Hossain
+
+# This repository is self-contained: it vendors, verbatim, 145 modules of the Martinez-Ranero
+# package (FarzanAhmedHossain/formal-papers-2011 @ f23518521cb557ac34d77b3c5c403482024f436a) and
+# the 155 PaperLib modules they import (google-deepmind/formal-papers @
+# 49b5d41e2a5d1ccbb67c171160a8a5edeb37b275). See NOTICE and related_formalizations.
+
+classification:
+  arxiv:
+    - math.LO
+  msc2020:
+    - 03E05
+    - 03E35
+    - 03E50
+    - 03E57
+    - 06A05
+    - 68V20
+
+sources:
+  - title: A universal Aronszajn line
+    authors:
+      - Justin Tatch Moore
+    id: doi:10.4310/MRL.2009.v16.n1.a12
+    type: paper
+    location: >-
+      Math. Res. Lett. 16 (2009), no. 1, 121-131: Theorem 1.1 (isomorphism half; under PFA),
+      Theorem 1.3, Fact 2.3, Fact 2.4, Section 6 (remark on Kurepa trees)
+    relationship: formalizes
+    note: >-
+      countryman_iso_of_embedding_of_MA is the part of Theorem 1.1 that Moore's argument (Lemmas
+      3.3-3.10 and MA(aleph_1)) proves; countryman_iso_or_reverse_of_PFA is Theorem 1.1 under PFA.
+      non_countryman_contains_countryman_and_reverse is Theorem 1.3 in its "every Countryman line"
+      form; it is derived from the dichotomy (Proposition 6.1, corrected) of the Martinez-Ranero
+      package, not by Moore's argument. aronszajn_has_aleph1Dense_nonStationary is Fact 2.3 (stated
+      without proof in the paper; the package's proof). countryman_no_souslin_suborder is Fact 2.4,
+      proved here in ZFC. no_kurepa_tree_of_PFA combines Moore's Section 6 remark (the conclusion
+      of Theorem 4.2 excludes Kurepa trees, proved in Moore2009/NoKurepa.lean) with Theorem 4.2
+      under PFA from the package. (This paper is listed twice: here for the results formalized as
+      stated, below for the corrected ones.)
+    author_endorsement: not-contacted
+  - title: A universal Aronszajn line (corrected statements)
+    authors:
+      - Justin Tatch Moore
+    id: doi:10.4310/MRL.2009.v16.n1.a12
+    type: paper
+    location: >-
+      Math. Res. Lett. 16 (2009), no. 1, 121-131: Theorem 1.1 (full statement and basis clause),
+      Lemma 3.11
+    relationship: adapts
+    note: >-
+      Theorem 1.1 as printed assumes only MA(aleph_1). Its proof sketch needs one of the two lines
+      to embed into the other or into its reverse; that is the basis clause, which does not follow
+      from MA(aleph_1) (it consistently fails: Moore-Todorcevic, arXiv:2610.05574, Theorem 4.3(2)
+      and Remark 4.4; Polymeris, arXiv:2610.05582, Theorem A). countryman_basis_of_MA_clubIso and
+      countryman_iso_or_reverse_of_MA_clubIso add the hypothesis that any two normal Aronszajn
+      trees are club isomorphic (StdClubIsoHyp), as proposed by Polymeris (footnote 2) and
+      Krueger-Martinez Mendoza (arXiv:2607.23757, footnote 4). Lemma 3.11 as printed is trivially
+      satisfied (take the line itself); its proof only gives an embedding of C x_lex Q into C, and
+      C x_lex Q is not isomorphic to C for aleph_1-dense C. countryman_lexSquare_iso_of_MA proves
+      the repaired form C x_lex C = C. Other errata recorded in the README (not in the comparator
+      statements): the bound in Fact 2.2, the standard form in the proof of Lemma 3.4, and the
+      misprint in Proposition 6.1.
+    author_endorsement: not-contacted
+  - title: Forcing axioms and the structure theory of Aronszajn trees
+    authors:
+      - Justin Tatch Moore
+      - Stevo Todorcevic
+    id: arXiv:2610.05574
+    type: paper
+    location: Theorem 4.3(2), Remark 4.4
+    relationship: background
+    note: >-
+      Shows that MA(aleph_1) is consistent with many pairwise far Countryman lines, so the basis
+      clause of Moore 2009, Theorem 1.1, is not provable from MA(aleph_1) alone.
+    author_endorsement: not-contacted
+  - title: Countryman basis and club-isomorphisms under MA(omega_1)
+    authors:
+      - Lucas Polymeris
+    id: arXiv:2610.05582
+    type: paper
+    location: Theorem A; footnote 2
+    relationship: background
+    note: >-
+      Refutes the MA(aleph_1) form of the Countryman basis and names club isomorphism of normal
+      Aronszajn trees as the additional hypothesis under which it holds; this is the hypothesis
+      StdClubIsoHyp of the corrected statements.
+    author_endorsement: not-contacted
+  - title: Countryman Lines and the Continuum Hypothesis
+    authors:
+      - John Krueger
+      - Eduardo Martinez Mendoza
+    id: arXiv:2607.23757
+    type: paper
+    location: Footnote 4; introduction
+    relationship: background
+    note: >-
+      Also records club isomorphism of normal Aronszajn trees as the hypothesis needed for the
+      Countryman basis under MA(aleph_1).
+    author_endorsement: not-contacted
+  - title: Isomorphism types of Aronszajn trees
+    authors:
+      - Uri Abraham
+      - Saharon Shelah
+    id: doi:10.1007/BF02761119
+    type: paper
+    location: Israel J. Math. 50 (1985), 75-113
+    relationship: background
+    note: >-
+      Club isomorphism of Aronszajn trees under PFA, the classical background of
+      normal_aronszajn_trees_clubIso_of_PFA. The Lean proof codes abstract normal trees as trees of
+      sequences and applies the club isomorphism theorem under PFA proved in the Martinez-Ranero
+      package; it does not follow this paper.
+    author_endorsement: not-contacted
+  - title: Applications of the Proper Forcing Axiom
+    authors:
+      - James E. Baumgartner
+    id: doi:10.1016/B978-0-444-86580-9.50024-0
+    type: paper
+    location: Handbook of Set-Theoretic Topology, North-Holland (1984), 913-959
+    relationship: background
+    note: >-
+      Classical source for "PFA implies there are no Kurepa trees" (no_kurepa_tree_of_PFA). The
+      Lean proof does not follow Baumgartner's argument: it goes through Moore 2009, Section 6
+      (the conclusion of Theorem 4.2 excludes Kurepa trees) and Theorem 4.2 under PFA.
+    author_endorsement: not-contacted
+  - title: Decomposing uncountable squares to countably many chains
+    authors:
+      - Saharon Shelah
+    id: doi:10.1016/0097-3165(76)90053-4
+    type: paper
+    location: J. Combin. Theory Ser. A 21 (1976), 110-114
+    relationship: background
+    note: >-
+      Existence of Countryman lines in ZFC, used for exists_aleph1Dense_nonStationary_countryman.
+      The package proves it by Todorcevic's construction from a coherent sequence, not by
+      Shelah's argument.
+    author_endorsement: not-contacted
+  - title: Well-quasi-ordering Aronszajn lines
+    authors:
+      - Carlos Martinez-Ranero
+    id: doi:10.4064/fm213-3-1
+    type: paper
+    location: Fund. Math. 213 (2011), 197-211
+    relationship: background
+    note: >-
+      The vendored Lean package formalizing this paper also formalizes most of Moore 2009
+      (directory Univ/): Fact 2.3, Theorem 4.2 under PFA, club isomorphism of trees of sequences
+      under PFA, and the dichotomy used for Theorem 1.3.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: https://github.com/FarzanAhmedHossain/aronszajn-lines-lean/tree/ba9fb70d4daa5e64defa58a0bd4733e9254a7e3d
+    relationship: other
+    note: >-
+      Companion registry entry by the same author ("Aronszajn lines under PFA"), built on the same
+      vendored PaperLib and Martinez-Ranero modules and with the same Mathlib-only copies of the
+      forcing, MA, PFA, Aronszajn-line and Countryman-line definitions. It registers Moore 2009
+      Theorem 1.2 and Proposition 6.1 (corrected), the PFA two-element basis, minimality of
+      Countryman lines under MA(aleph_1) and the existence of Countryman lines. None of those is
+      restated here, and none of the eleven theorems here is stated there.
+  - id: https://github.com/FarzanAhmedHossain/formal-papers-2011/tree/f23518521cb557ac34d77b3c5c403482024f436a/journals/martinez-ranero-wqo-aronszajn-lines-2011
+    relationship: builds-on
+    note: >-
+      The Papers/ directory is a verbatim copy of 145 modules of this package (Apache-2.0), the
+      formalization of Martinez-Ranero (2011) together with most of Moore 2009 (Univ/), submitted as
+      google-deepmind/formal-papers-2011 pull request 1. The Moore2009 library builds on it.
+  - id: https://github.com/google-deepmind/formal-papers/tree/49b5d41e2a5d1ccbb67c171160a8a5edeb37b275
+    relationship: builds-on
+    note: >-
+      The PaperLib/ directory is a verbatim copy of the 155 PaperLib modules (Apache-2.0) that the
+      package and the Moore2009 library import (forcing, PFA, MA, Aronszajn lines, trees, Souslin
+      lines).
+
+status:
+  scope: >-
+    The Moore2009/ library (39 files) is this repository's own development: the corrected Theorem
+    1.1 and the bridge from club isomorphism of abstract normal Aronszajn trees, Fact 2.4 in ZFC,
+    Lemma 3.11, Theorem 1.3, the Kurepa remark, and the item-by-item index Moore2009/Paper.lean of
+    the whole paper. The submitted configuration comparator.json covers the eleven Mathlib-only
+    statements of Challenge.lean; Solution.lean proves them by delegating to the Moore2009 library
+    and the vendored Martinez-Ranero package through the translation layer Bridge.lean. Not stated
+    in the Challenge (proved in Moore2009/, see the README): Theorem 1.1 from the weaker hypothesis
+    (2') of Krueger-Martinez Mendoza, Theorems 4.2 and 4.3 and Lemma 4.4 (for trees of sequences),
+    Lemmas 3.3-3.10, Remark 3.12, the nonexistence of a one-element basis, and the corrected Fact
+    2.2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: countryman_iso_or_reverse_of_MA_clubIso
+      file: Challenge.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: countryman_iso_or_reverse_of_PFA
+      file: Challenge.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: non_countryman_contains_countryman_and_reverse
+      file: Challenge.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: countryman_no_souslin_suborder
+      file: Challenge.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+    - declaration: no_kurepa_tree_of_PFA
+      file: Challenge.lean
+      sorry_count: 0
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Claude
+      framework: Claude Code
+      tool_setup: >-
+        Claude (Anthropic) agents wrote all Lean code (the substantive formalization, the Palomar
+        layer's definition copies, statements and bridges), iterating against the Lean compiler.
+        The human author chose the targets, directed the work and reviewed the outputs.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not recorded
+      prompting_notes: n/a
+  spend_usd: not tracked
+  notes: >-
+    All Lean code was produced by Claude; the human author wrote no Lean by hand.
+
+fidelity:
+  divergences: >-
+    PFA and MA(aleph_1) quantify over forcing notions (preorders) in Type u, the universe of the
+    linear orders and trees; reading Type u as V_kappa for an inaccessible kappa these are the
+    usual axioms. "No uncountable separable suborder" is rendered, as in PaperLib's
+    IsAronszajnLine, as "no uncountable set of reals order-embeds". aleph_1-dense is the
+    Martinez-Ranero package's definition (the line, every nonempty open interval and every ray
+    are uncountable), which for lines of size aleph_1 is Moore's condition; non-stationary is the
+    package's filtration form. Theorem 1.1 and its basis clause carry the extra hypothesis
+    StdClubIsoHyp (any two normal Aronszajn trees are club isomorphic), with textbook normality
+    (a root, extension to every higher countable level, at least two immediate successors,
+    uniqueness at limit levels); the isomorphism half is stated with the embedding of C into A
+    as a hypothesis. Lemma 3.11 is stated in its repaired form C x_lex C = C. Theorem 1.3 is
+    stated for every Countryman line C. The Kurepa remark of Section 6 is stated as its PFA
+    consequence. A Souslin suborder is a subset that is a Souslin line in the order topology of
+    its induced order.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Challenge.lean was checked against the paper by the agents that wrote it; it has not been
+    independently reviewed by a human. Recorded checks: #print axioms for all eleven statements
+    (exactly propext, Classical.choice, Quot.sound); every definition of the Mathlib-only layer is
+    definitionally equal to the library definition it mirrors (Bridge.lean; the forcing axioms in
+    both directions); lake comparator (Lean v4.36.0) accepts the solution. NonVacuity.lean
+    (untrusted, outside the comparator check) shows that normal Aronszajn trees and non-Countryman
+    Aronszajn lines exist, and that PFA(aleph_0) and MA(aleph_0) hold while PFA(aleph_2),
+    PFA(continuum) and MA(continuum) are refutable for the challenge definitions.
+
+alignment:
+  namespace: UniversalAronszajn
+  statements:
+    - source: Moore 2009, Theorem 1.1 (isomorphism half)
+      lean: countryman_iso_of_embedding_of_MA
+      module: Challenge
+      status: proved
+      note: Delegates to Moore2009.theorem_1_1_of_orderEmbedding.
+    - source: Moore 2009, Theorem 1.1 (basis clause, corrected hypothesis)
+      lean: countryman_basis_of_MA_clubIso
+      module: Challenge
+      status: proved
+      note: Delegates to Moore2009.theorem_1_1_basis_clubIso and Moore2009.clubIsoHyp_of_std.
+    - source: Moore 2009, Theorem 1.1 (corrected hypothesis)
+      lean: countryman_iso_or_reverse_of_MA_clubIso
+      module: Challenge
+      status: proved
+      note: Delegates to Moore2009.theorem_1_1_stdClubIso.
+    - source: Moore 2009, Theorem 1.1 (under PFA)
+      lean: countryman_iso_or_reverse_of_PFA
+      module: Challenge
+      status: proved
+      note: Delegates to Moore2009.theorem_1_1_of_pfa.
+    - source: Club isomorphism of normal Aronszajn trees under PFA (not in Moore 2009)
+      lean: normal_aronszajn_trees_clubIso_of_PFA
+      module: Challenge
+      status: proved
+      note: Delegates to Moore2009.stdClubIsoHyp_of_pfa.
+    - source: Moore 2009, Lemma 3.11 (corrected)
+      lean: countryman_lexSquare_iso_of_MA
+      module: Challenge
+      status: proved
+      note: Delegates to Moore2009.lemma_3_11_iso.
+    - source: Moore 2009, Theorem 1.3
+      lean: non_countryman_contains_countryman_and_reverse
+      module: Challenge
+      status: proved
+      note: Delegates to Moore2009.theorem_1_3.
+    - source: Moore 2009, Fact 2.3
+      lean: aronszajn_has_aleph1Dense_nonStationary
+      module: Challenge
+      status: proved
+      note: >-
+        Delegates to Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.exists_aleph1Dense_nonStationary.
+    - source: Hypotheses of Moore 2009, Theorem 1.1, are satisfiable (ZFC)
+      lean: exists_aleph1Dense_nonStationary_countryman
+      module: Challenge
+      status: proved
+      note: Package exists_isCountryman, then Fact 2.3 and IsCountryman.of_orderEmbedding.
+    - source: Moore 2009, Fact 2.4
+      lean: countryman_no_souslin_suborder
+      module: Challenge
+      status: proved
+      note: Delegates to Moore2009.fact_2_4.
+    - source: Moore 2009, Section 6 (Kurepa remark), under PFA
+      lean: no_kurepa_tree_of_PFA
+      module: Challenge
+      status: proved
+      note: >-
+        Moore2009.not_isKurepaTree applied to
+        Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.phiPFA.
