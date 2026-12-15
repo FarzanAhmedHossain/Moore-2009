@@ -60,10 +60,15 @@ The proof here is split accordingly.
   proofs establish minimality of Countryman lines); independently L. Polymeris, *Countryman basis
   and club-isomorphisms under MA(ω₁)*, arXiv:2610.05582, Theorem A. So Theorem 1.1 as printed is
   not a theorem of `MA_ℵ₁` (given the consistency of ZFC), and no `MA_ℵ₁`-only form is stated
-  here. The orientation holds under `MA_ℵ₁` plus "any two normal Aronszajn trees are club
-  isomorphic" (both papers), in particular under PFA. This file takes it as an explicit
-  hypothesis (`Moore2009.CountrymanOrientation`) and proves it under PFA
-  (`Moore2009.countrymanOrientation_of_pfa`).
+  here. This file takes it as an explicit hypothesis (`Moore2009.CountrymanOrientation`) and
+  proves it under PFA (`Moore2009.countrymanOrientation_of_pfa`).
+* **The corrected hypothesis.** The orientation lemma holds under `MA_ℵ₁` plus "any two normal
+  Aronszajn trees are club isomorphic" (the hypothesis named by Polymeris, footnote 2, and by
+  J. Krueger and E. Martinez Mendoza, arXiv:2607.23757, footnote 4). This is proved in
+  `Moore2009/ClubIso/Main.lean`: `Moore2009.ClubIsoHyp` formalizes the hypothesis,
+  `Moore2009.countrymanOrientation_of_ma_clubIso` proves the orientation lemma from it and
+  `MA_ℵ₁`, and `Moore2009.theorem_1_1_basis_clubIso`, `Moore2009.theorem_1_1_clubIso` are
+  Theorem 1.1 from `MA_ℵ₁` and `ClubIsoHyp` (which PFA implies, `Moore2009.clubIsoHyp_of_pfa`).
 
 * `Moore2009.CountrymanOrientation`: the orientation lemma, as a proposition;
   `Moore2009.countrymanOrientation_of_pfa`: it holds under PFA.

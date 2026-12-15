@@ -16,6 +16,7 @@ public import Moore2009.Lemma310
 public import Moore2009.Lemma311
 public import Moore2009.NoKurepa
 public import Moore2009.Bookkeeping
+public import Moore2009.ClubIso.Main
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Moore
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Main
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Thm45
@@ -46,8 +47,9 @@ theorem, claim and remark of the paper, in the order of the paper, and for each 
 * marks it **PARTIAL**, saying exactly which part is proved and which is not.
 
 Everything in the import closure of this module is free of `sorry`. The orientation lemma
-behind Theorem 1.1 is a named hypothesis (`Moore2009.CountrymanOrientation`): it is consistently
-false under `MA_ℵ₁` (see the Theorem 1.1 entry), so Theorem 1.1 as printed is not provable.
+behind Theorem 1.1 is consistently false under `MA_ℵ₁` (see the Theorem 1.1 entry), so Theorem
+1.1 as printed is not provable; it is proved from `MA_ℵ₁` plus club isomorphism of normal
+Aronszajn trees (`Moore2009.ClubIsoHyp`, `Moore2009.theorem_1_1_clubIso`).
 
 ## Conventions (bridges to the MR package and PaperLib)
 
@@ -129,8 +131,14 @@ theorem countable_of_embeds_both {C : Type u} [LinearOrder C] (hC : IsCountryman
     `C`, `D`: `C ⊕ D` or `C ⊕ (−D)` is Countryman): `theorem_1_1` and `theorem_1_1_basis`.
     Under `MA_ℵ₁` the orientation lemma is equivalent to the basis clause
     (`isCountryman_sumLex_or_sumLex_orderDual_iff`). It was claimed in *Walks on ordinals*
-    2.1.13 but does not follow from `MA_ℵ₁` (references above); it follows from `MA_ℵ₁` plus
-    club isomorphism of normal Aronszajn trees, in particular from PFA.
+    2.1.13 but does not follow from `MA_ℵ₁` (references above).
+  - Proved from `MA_ℵ₁` plus club isomorphism of normal Aronszajn trees (the corrected
+    hypothesis, named by Polymeris, footnote 2, and Krueger–Martinez Mendoza, arXiv:2607.23757,
+    footnote 4), in `Moore2009/ClubIso/Main.lean`: the hypothesis is `ClubIsoHyp`;
+    `countrymanOrientation_of_ma_clubIso` gives the orientation lemma, and
+    `theorem_1_1_basis_clubIso`, `theorem_1_1_clubIso` give Theorem 1.1 (both clauses).
+    `clubIsoHyp_of_pfa`: PFA implies `ClubIsoHyp`; `clubIsoHyp_iff`: it is equivalent to club
+    isomorphism of any two pruned Aronszajn trees `S, T ⊆ 2^{<ω₁}`.
   - Proved under PFA, unconditionally: `countrymanOrientation_of_pfa`, `theorem_1_1_of_pfa`.
 * Footnote 1: without "non stationary" Theorem 1.1 fails (Baumgartner [2]): a result of another
   paper, not formalized (N/A).

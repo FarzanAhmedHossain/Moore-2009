@@ -22,8 +22,9 @@ does one of three things:
 Everything imported by `Moore2009/Paper.lean` (the default target `Moore2009`) is free of
 `sorry`, and every theorem in it depends only on the axioms `propext`, `Classical.choice` and
 `Quot.sound`. There are no `sorry`s anywhere in the repository. Theorem 1.1 is proved in corrected
-form: from `MA_ℵ1` plus an explicitly named orientation hypothesis, and unconditionally under PFA.
-As printed (from `MA_ℵ1` alone) it is consistently false; see the errata.
+form: from `MA_ℵ1` plus club isomorphism of normal Aronszajn trees (`ClubIsoHyp`,
+`theorem_1_1_clubIso`), and unconditionally under PFA. As printed (from `MA_ℵ1` alone) it is
+consistently false; see the errata.
 
 Proofs follow Moore 2009 unless noted in the table or in the files' docstrings. Many items reuse
 the MR package's proofs.
@@ -45,7 +46,7 @@ proof is wrong; the corrected form is proved); **replaced** (explained); **N/A**
 | §1: no uncountable order embeds into C and −C | ZFC | Paper `countable_of_embeds_both` | proved |
 | §1: no one-element basis | ZFC | `Bookkeeping.lean`: `not_exists_one_element_basis` | proved |
 | Theorem 1.1: isomorphism given C ↪ A | MA_ℵ1 | `Thm11.lean`: `theorem_1_1_of_orderEmbedding` | proved |
-| Theorem 1.1: full statement and basis clause | MA_ℵ1 | `Thm11.lean`: `theorem_1_1`, `theorem_1_1_basis` (hypothesis `CountrymanOrientation`); `theorem_1_1_of_pfa`, `countrymanOrientation_of_pfa` | **proved-corrected** (erratum): proved from MA_ℵ1 + orientation hypothesis, and under PFA; false as printed (consistently, under MA_ℵ1) |
+| Theorem 1.1: full statement and basis clause | MA_ℵ1 | `ClubIso/Main.lean`: `theorem_1_1_clubIso`, `theorem_1_1_basis_clubIso`, `countrymanOrientation_of_ma_clubIso` (hypothesis `ClubIsoHyp`), `clubIsoHyp_of_pfa`, `clubIsoHyp_iff`; `Thm11.lean`: `theorem_1_1`, `theorem_1_1_basis` (hypothesis `CountrymanOrientation`), `theorem_1_1_of_pfa`, `countrymanOrientation_of_pfa` | **proved-corrected** (erratum): from MA_ℵ1 + club isomorphism of normal Aronszajn trees (the corrected hypothesis of Polymeris 2026 and Krueger–Martinez Mendoza 2026, after the refutation by Moore–Todorčević 2026 / Polymeris 2026), and under PFA; false as printed (consistently, under MA_ℵ1) |
 | ζ_C, η_C (defs) | — | `MooreZeta`, `MooreEta` | proved (defs) |
 | Theorem 1.2 | PFA | Paper `theorem_1_2` | proved |
 | η_C is Aronszajn | ZFC | Paper `isAronszajnLine_mooreEta` | proved |
@@ -97,8 +98,12 @@ proof is wrong; the corrected form is proved); **replaced** (explained); **N/A**
   clause (claimed in Todorčević's *Walks on ordinals*, 2.1.13) does not follow from `MA_ℵ1`: it is
   consistent with `MA_ℵ1` that there are `2^ℵ1` pairwise far Countryman lines (J. T. Moore and
   S. Todorčević, arXiv:2610.05574, Theorem 4.3(2) and Remark 4.4; L. Polymeris, arXiv:2610.05582,
-  Theorem A). So Theorem 1.1 as printed is not provable from `MA_ℵ1`; it holds under `MA_ℵ1` plus
-  club isomorphism of normal Aronszajn trees, in particular under PFA.
+  Theorem A). So Theorem 1.1 as printed is not provable from `MA_ℵ1`. It is proved here under
+  `MA_ℵ1` plus "any two normal Aronszajn trees are club isomorphic" (the hypothesis named by
+  Polymeris, footnote 2, and by J. Krueger and E. Martinez Mendoza, arXiv:2607.23757,
+  footnote 4), formalized as `ClubIsoHyp` in `Moore2009/ClubIso/Main.lean`:
+  `countrymanOrientation_of_ma_clubIso`, `theorem_1_1_basis_clubIso`, `theorem_1_1_clubIso`.
+  PFA implies `ClubIsoHyp` (`clubIsoHyp_of_pfa`).
 - **Standard form** (proof of Lemma 3.4): false for arbitrary uncountable sequences of disjoint
   conditions; true for sequences respecting a club, which is how it is used.
 - **Lemma 3.11**: the printed conclusion is trivially satisfied by `C0 = C`; the proof only

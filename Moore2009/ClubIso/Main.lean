@@ -17,10 +17,12 @@ J. T. Moore, *A universal Aronszajn line*, Math. Res. Lett. 16 (2009), Theorem 1
 orientation lemma (`Moore2009.CountrymanOrientation`: for Countryman lines `C`, `D`, one of
 `C ⊕ D`, `C ⊕ (−D)` is Countryman) which does not follow from `MA_ℵ₁` alone (J. T. Moore and
 S. Todorčević, arXiv:2610.05574, Theorem 4.3(2) and Remark 4.4; L. Polymeris, arXiv:2610.05582,
-Theorem A). Both papers, and J. Krueger and E. Martinez Mendoza (arXiv:2607.23757, footnote 4),
-name the extra hypothesis "any two normal Aronszajn trees are club isomorphic"; Polymeris
-(footnote 2) notes that it closes the gap. This file proves the orientation lemma, hence
-Theorem 1.1, from `MA_ℵ₁` and that hypothesis.
+Theorem A). The extra hypothesis "any two normal Aronszajn trees are club isomorphic" is named by
+Polymeris (abstract and introduction; footnote 2 notes that it closes the gap in *Walks on
+ordinals* 2.1.13) and by J. Krueger and E. Martinez Mendoza (arXiv:2607.23757, introduction and
+footnote 4). Moore–Todorčević's statement that any two Aronszajn trees are club isomorphic
+(their §1, statement (1)) implies it. This file proves the orientation lemma, hence Theorem 1.1,
+from `MA_ℵ₁` and that hypothesis.
 
 ## Main declarations
 
@@ -59,8 +61,9 @@ open Papers.martinez_ranero_wqo_aronszajn_lines_2011
 open Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ
 
 /-- **Club isomorphism of normal Aronszajn trees**: any two normal Aronszajn trees are club
-isomorphic (the hypothesis added to `MA_ℵ₁` by Moore–Todorčević §4, Polymeris footnote 2 and
-Krueger–Martinez Mendoza footnote 4).
+isomorphic (the hypothesis added to `MA_ℵ₁` by Polymeris, abstract and footnote 2, and by
+Krueger–Martinez Mendoza, introduction and footnote 4; it also follows from Moore–Todorčević's
+statement (1) that any two Aronszajn trees are club isomorphic).
 
 The trees quantified over are `S ↾ E₀` and `T ↾ E₀` for `S, T ⊆ 2^{<ω₁}` and a club `E₀` with
 `IsNormalOn S E₀` and `IsNormalOn T E₀`; the conclusion is an order isomorphism
@@ -81,7 +84,11 @@ order isomorphism `S ↾ E ≃o T ↾ E`. The class of trees used here is a subc
 Aronszajn trees (binary sequences, one universe, infinite splitting), which only weakens the
 hypothesis; no claim is made that every normal Aronszajn tree has this form.
 
-The conclusion is a bare order isomorphism; that it preserves lengths is proved
+The conclusion is a bare order isomorphism. This is no stronger than the usual notion (a
+height preserving tree embedding of `S ↾ E` onto `T ↾ E`): a strictly monotone, height
+preserving bijection `f` between trees also reflects `<` (if `f s < f t`, the predecessor `t'`
+of `t` at the height of `s` has `f t' < f t` at the height of `f s`, so `f t' = f s` and
+`t' = s`). That it preserves lengths is proved
 (`Moore2009.len_eq_of_orderIso`). The class is nonempty in ZFC
 (`Moore2009.exists_isNormalOn_cohTree`), any two pruned Aronszajn trees are normal on a common club
 (`Moore2009.exists_isNormalOn₂`, which gives `Moore2009.clubIsoHyp_iff`), and the hypothesis
