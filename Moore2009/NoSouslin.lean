@@ -6,7 +6,7 @@ Authors: Farzan Ahmed Hossain
 module
 
 public import Moore2009.Defs
-public import Moore2009.Souslin.Tree
+public import Moore2009.Souslin.Hard
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.LineTree
 public import PaperLib.Topology.Order.SuslinLine.Defs
 
@@ -30,7 +30,10 @@ The MR package proves the tree form only under MA(ℵ₁) (`Univ.Minimality.exis
 Suslin's Hypothesis) and for special trees (`Univ.Minimality.exists_antichain_of_isSpecialTree`).
 The ZFC proofs here are in `Moore2009/Souslin/`: a maximal family of weakly separated pairs is
 uncountable in an Aronszajn line (`Souslin.exists_uncountable_sep`), and one chain of the
-countable chain cover of `C × C` turns it into uncountably many disjoint intervals.
+countable chain cover of `C × C` turns it into uncountably many disjoint intervals. The
+"Equivalently" uses the classes of the nodes of `T_A` (`Souslin.not_isSuslinLine_of_antichains`)
+and, conversely, the splitting points of a pruned Souslin subtree
+(`Souslin.exists_isSuslinLine_of_noAC`).
 -/
 
 @[expose] public section
@@ -80,7 +83,11 @@ theorem fact_2_4_iff {A : Type u} [LinearOrder A] (hA : Order.IsAronszajnLine A)
       ∀ X ⊆ lineTree ι E, ¬ X.Countable → ∃ X₀ ⊆ X, ¬ X₀.Countable ∧ IsAntichain (· ≤ ·) X₀ := by
   refine ⟨fun h ↦ ?_, fun h ⟨S, hS⟩ ↦ ?_⟩
   · -- a Souslin subtree of `T_A` yields a Souslin suborder of `A`
-    sorry
+    intro X hX hXc
+    by_contra hno
+    refine h (Souslin.exists_isSuslinLine_of_noAC hA hE hΔ hX hXc fun Z hZ hZa ↦ ?_)
+    by_contra hZc
+    exact hno ⟨Z, hZ, hZc, hZa⟩
   · let _ : TopologicalSpace S := Preorder.topology S
     exact Souslin.not_isSuslinLine_of_antichains hA hE h S hS
 
