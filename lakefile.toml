@@ -1,38 +1,68 @@
 name = "Moore2009"
-defaultTargets = ["Moore2009"]
+version = "0.1.0"
+defaultTargets = ["PaperLib", "Papers", "Moore2009", "ChallengeDeps", "Challenge", "Bridge",
+  "Solution", "NonVacuity"]
 
+# Root options apply to the Palomar files. No `warningAsError` here: Challenge.lean has `sorry`
+# proofs by design.
 [leanOptions]
 pp.unicode.fun = true
 autoImplicit = false
 relaxedAutoImplicit = false
 maxSynthPendingDepth = 3
-warn.sorry = true
-warningAsError = true
-weak.linter.flexible = true
-weak.linter.mathlibStandardSet = true
-weak.linter.sorryStatement = true
-weak.linter.structurePropField = true
-weak.linter.style.header = false
-weak.linter.style.longFile = 1500
-weak.linter.style.longFileDefValue = 1500
 
-# PaperLib (formal-papers hub). Named "PaperLib" so that it also satisfies the MR package's
-# requirement of the same name; this root pin takes precedence.
 [[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# TauCeti (Palomar-allowlisted): imported by a few vendored PaperLib modules.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "v4.36.0"
+
+# Vendored, untrusted: the 155 PaperLib modules (google-deepmind/formal-papers @ 49b5d41e2,
+# Apache-2.0) and 145 modules of the Martinez-Ranero package (FarzanAhmedHossain/formal-papers-2011
+# @ f235185, Apache-2.0) in the import closure of Moore2009, copied verbatim. See NOTICE.
+[[lean_lib]]
 name = "PaperLib"
-git = "https://github.com/google-deepmind/formal-papers"
-rev = "49b5d41e2a5d1ccbb67c171160a8a5edeb37b275"
+globs = ["PaperLib.+"]
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, warn.sorry = true, warningAsError = true, weak.linter.flexible = true, weak.linter.mathlibStandardSet = true, weak.linter.sorryStatement = true, weak.linter.structurePropField = true, weak.linter.style.header = false, weak.linter.style.longFile = 1500, weak.linter.style.longFileDefValue = 1500 }
 
-# The Martinez-Ranero work package, whose `Univ/` directory is the sorry-free Moore 2009
-# development reused here (head of google-deepmind/formal-papers-2011 PR #1).
-[[require]]
-name = "martinez-ranero-wqo-aronszajn-lines-2011"
-git = "https://github.com/FarzanAhmedHossain/formal-papers-2011"
-rev = "f23518521cb557ac34d77b3c5c403482024f436a"
-subDir = "journals/martinez-ranero-wqo-aronszajn-lines-2011"
+[[lean_lib]]
+name = "Papers"
+globs = ["Papers.+"]
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, warn.sorry = true, warningAsError = true, weak.linter.flexible = true, weak.linter.mathlibStandardSet = true, weak.linter.sorryStatement = true, weak.linter.structurePropField = true, weak.linter.style.header = false, weak.linter.style.longFile = 1500, weak.linter.style.longFileDefValue = 1500 }
 
-# The verified formalization: the root module and its import closure (`Moore2009.Paper` and every
-# item file).
+# The Moore 2009 formalization (root module and its import closure), built with the options it
+# was developed under.
 [[lean_lib]]
 name = "Moore2009"
 roots = ["Moore2009"]
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, warn.sorry = true, warningAsError = true, weak.linter.flexible = true, weak.linter.mathlibStandardSet = true, weak.linter.sorryStatement = true, weak.linter.structurePropField = true, weak.linter.style.header = false, weak.linter.style.longFile = 1500, weak.linter.style.longFileDefValue = 1500 }
+
+# Trusted, Mathlib-only definition layer (inlined verbatim in Challenge.lean).
+[[lean_lib]]
+name = "ChallengeDeps"
+roots = ["ChallengeDeps"]
+
+# Trusted challenge module: the statements, with `sorry` proofs. Imports Mathlib only.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+# Untrusted: bridges between the ChallengeDeps definitions and the library ones.
+[[lean_lib]]
+name = "Bridge"
+roots = ["Bridge"]
+
+# Untrusted solution module: the Challenge statements, proved.
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+# Untrusted, not checked by comparator: non-vacuity and calibration of the hypotheses.
+[[lean_lib]]
+name = "NonVacuity"
+roots = ["NonVacuity"]
