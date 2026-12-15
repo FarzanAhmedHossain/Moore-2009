@@ -17,5 +17,6 @@ modified. The full text of the Apache License, Version 2.0 is in LICENSE.
 
 Moore2009/ and the files at the repository root are original to this repository. The paper they
 formalize, J. T. Moore, "A universal Aronszajn line", Math. Res. Lett. 16 (2009), 121–131, is
-copyright International Press; no text of it is reproduced here (its results are paraphrased and
-cited by number).
+copyright International Press. Apart from brief quoted phrases that identify the items of the
+paper in the index Moore2009/Paper.lean (and in a few library docstrings), no text of it is
+reproduced here; its results are paraphrased and cited by number.

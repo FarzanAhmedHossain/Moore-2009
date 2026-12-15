@@ -21,29 +21,30 @@ The paper is J. T. Moore, *A universal Aronszajn line*, Math. Res. Lett. 16 (200
 Its Theorem 1.2 (universality of `η_C`) and Proposition 6.1 are not restated here: they are
 registered with the related entry `FarzanAhmedHossain/aronszajn-lines-lean`.
 
-* `countryman_iso_of_embedding_of_MA` (`MA(ℵ₁)`; Thm 1.1, isomorphism half): an `ℵ₁`-dense
-  non-stationary Countryman line `A` containing a copy of another such line `C` is isomorphic
-  to `C`.
+* `countryman_iso_of_embedding_of_MA` (`MA(ℵ₁)`; Thm 1.1, isomorphism half, with the embedding
+  as a hypothesis): an `ℵ₁`-dense non-stationary Countryman line `A` containing a copy of another
+  such line `C` is isomorphic to `C`.
 * `countryman_basis_of_MA_clubIso` (`MA(ℵ₁)` + club isomorphism of normal Aronszajn trees;
   Thm 1.1, basis clause, corrected): `C` or `C*` embeds into `D`, for Countryman `C`, `D`.
 * `countryman_iso_or_reverse_of_MA_clubIso` (same hypotheses; Thm 1.1, corrected) and
-  `countryman_iso_or_reverse_of_PFA` (`PFA`; Thm 1.1): any two `ℵ₁`-dense non-stationary
-  Countryman lines are isomorphic or reverse isomorphic.
+  `countryman_iso_or_reverse_of_PFA` (`PFA`; Thm 1.1 with `PFA` for `MA(ℵ₁)`): any two
+  `ℵ₁`-dense non-stationary Countryman lines are isomorphic or reverse isomorphic.
 * `normal_aronszajn_trees_clubIso_of_PFA` (`PFA`; not a result of the paper): any two normal
   Aronszajn trees are club isomorphic, i.e. `PFA` implies the extra hypothesis above.
-* `countryman_lexSquare_iso_of_MA` (`MA(ℵ₁)`; Lemma 3.11, corrected): `C ×ₗ C ≃o C`.
+* `countryman_lexSquare_iso_of_MA` (`MA(ℵ₁)`; ingredient of the repair of Lemma 3.11, not the
+  lemma itself): `C ×ₗ C ≃o C` for `ℵ₁`-dense non-stationary Countryman `C`.
 * `non_countryman_contains_countryman_and_reverse` (`PFA`; Thm 1.3): a non-Countryman Aronszajn
   line contains copies of `C` and of `C*`, for every Countryman line `C`.
 * `aronszajn_has_aleph1Dense_nonStationary` (ZFC; Fact 2.3).
 * `exists_aleph1Dense_nonStationary_countryman` (ZFC): the hypotheses of Thm 1.1 are
   satisfiable.
 * `countryman_no_souslin_suborder` (ZFC; Fact 2.4).
-* `no_kurepa_tree_of_PFA` (`PFA`; §6 remark on the conclusion of Thm 4.2): there are no Kurepa
-  trees.
+* `no_kurepa_tree_of_PFA` (`PFA`; classical, proved via the §6 remark and Thm 4.2): there are
+  no Kurepa trees.
 
-Theorem 1.1 as printed (from `MA(ℵ₁)` alone) is not provable: see the README for the erratum and
-the literature. `PFA` and `MA(ℵ₁)` quantify over forcing notions in `Type u`, the universe of the
-linear orders and trees.
+Theorem 1.1 as printed (from `MA(ℵ₁)` alone) is consistently false, so not provable from
+`MA(ℵ₁)`: see the README for the erratum and the literature. `PFA` and `MA(ℵ₁)` quantify over
+forcing notions in `Type u`, the universe of the linear orders and trees.
 
 The definitions below are inlined character-for-character from `ChallengeDeps.lean`, the
 Mathlib-only definition layer that `Solution.lean` imports, so that this module's only import is
@@ -392,9 +393,9 @@ end UniversalAronszajn
 
 open UniversalAronszajn
 
-/-- **Moore 2009, Theorem 1.1, isomorphism half** (`MA(ℵ₁)`): if `A` and `C` are `ℵ₁`-dense
-non-stationary Countryman lines and `C` order-embeds into `A`, then `A` and `C` are
-order-isomorphic. -/
+/-- **Moore 2009, Theorem 1.1, isomorphism half** (`MA(ℵ₁)`; a weakening of the printed
+statement, with the embedding as a hypothesis): if `A` and `C` are `ℵ₁`-dense non-stationary
+Countryman lines and `C` order-embeds into `A`, then `A` and `C` are order-isomorphic. -/
 theorem countryman_iso_of_embedding_of_MA (hMA : MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
     {A C : Type u} [LinearOrder A] [LinearOrder C]
     (hA : IsCountryman A) (hAd : IsAleph1Dense A) (hAns : IsNonStationary A)
@@ -404,7 +405,7 @@ theorem countryman_iso_of_embedding_of_MA (hMA : MartinsAxiom (Cardinal.aleph 1 
 
 /-- **Moore 2009, Theorem 1.1, basis clause, corrected** (`MA(ℵ₁)` and club isomorphism of
 normal Aronszajn trees): for Countryman lines `C` and `D`, `C` or its reverse `C*` order-embeds
-into `D`. (From `MA(ℵ₁)` alone, as printed, this is not provable; see the README.) -/
+into `D`. (As printed, from `MA(ℵ₁)` alone, it is consistently false; see the README.) -/
 theorem countryman_basis_of_MA_clubIso (hMA : MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
     (hCI : StdClubIsoHyp.{u}) {C D : Type u} [LinearOrder C] [LinearOrder D]
     (hC : IsCountryman C) (hD : IsCountryman D) :
@@ -422,8 +423,9 @@ theorem countryman_iso_or_reverse_of_MA_clubIso
     Nonempty (A ≃o C) ∨ Nonempty (A ≃o Cᵒᵈ) := by
   sorry
 
-/-- **Moore 2009, Theorem 1.1 under `PFA`**: any two `ℵ₁`-dense non-stationary Countryman lines
-are isomorphic or reverse isomorphic. -/
+/-- **Moore 2009, Theorem 1.1 under `PFA`** (the printed hypothesis `MA(ℵ₁)` replaced by the
+stronger `PFA`): any two `ℵ₁`-dense non-stationary Countryman lines are isomorphic or reverse
+isomorphic. -/
 theorem countryman_iso_or_reverse_of_PFA (hPFA : ProperForcingAxiom.{u})
     {A C : Type u} [LinearOrder A] [LinearOrder C]
     (hA : IsCountryman A) (hAd : IsAleph1Dense A) (hAns : IsNonStationary A)
@@ -440,8 +442,10 @@ theorem normal_aronszajn_trees_clubIso_of_PFA (hPFA : ProperForcingAxiom.{u})
     ClubIsomorphic T T' := by
   sorry
 
-/-- **Moore 2009, Lemma 3.11, corrected form** (`MA(ℵ₁)`): an `ℵ₁`-dense non-stationary
-Countryman line `C` is order-isomorphic to its lexicographic square `C ×ₗ C`. -/
+/-- **Ingredient of the repair of Moore 2009, Lemma 3.11** (`MA(ℵ₁)`): an `ℵ₁`-dense
+non-stationary Countryman line `C` is order-isomorphic to its lexicographic square `C ×ₗ C`.
+This is not Lemma 3.11 itself: that lemma is about every Countryman line and asserts the
+existence of a suborder `C₀ ⊆ C`; its general case is not formalized (see the README). -/
 theorem countryman_lexSquare_iso_of_MA (hMA : MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
     {C : Type u} [LinearOrder C] (hC : IsCountryman C) (hCd : IsAleph1Dense C)
     (hCns : IsNonStationary C) : Nonempty (C ×ₗ C ≃o C) := by
@@ -473,8 +477,9 @@ theorem countryman_no_souslin_suborder {C : Type u} [LinearOrder C] (hC : IsCoun
     ¬ HasSouslinSuborder C := by
   sorry
 
-/-- **No Kurepa trees under `PFA`** (Moore 2009, §6: the conclusion of Theorem 4.2 rules out
-Kurepa trees; that `PFA` implies there are no Kurepa trees is classical, due to Baumgartner). -/
+/-- **No Kurepa trees under `PFA`** (classical, due to Baumgartner). Proved from the remark in
+Moore 2009, §6, that the conclusion of Theorem 4.2 rules out Kurepa trees (a ZFC implication),
+and Theorem 4.2 under `PFA`; the remark itself is not stated here. -/
 theorem no_kurepa_tree_of_PFA (hPFA : ProperForcingAxiom.{u}) (T : Type u) [PartialOrder T] :
     ¬ IsKurepaTree T := by
   sorry
