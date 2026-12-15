@@ -5,8 +5,7 @@ Authors: Farzan Ahmed Hossain
 -/
 module
 
-public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.DefsProps
-public import PaperLib.SetTheory.Cardinal.EndExtensionTree
+public import Moore2009.Kurepa.Normalize
 
 /-!
 # Moore 2009, §6: the conclusion of Theorem 4.2 excludes Kurepa trees
@@ -29,6 +28,12 @@ The conclusion of Theorem 4.2 is the MR package's `Univ.PhiProp T F`, stated (li
   is word for word PaperLib's `Order.IsKurepaTree` (module
   `PaperLib.SetTheory.Cardinal.KurepaTree`), restated here so as not to depend on that module.
 * `Moore2009.not_isKurepaTree`: the conclusion of Theorem 4.2 excludes all Kurepa trees.
+
+Proof (the paper gives none): an arbitrary `ω₁`-tree is represented by a tree of sequences in
+`ℕ^{<ω₁}` with at least as many cofinal branches (`Kurepa.exists_nodeTree`). For a tree of
+sequences `K`, the level product of an A-tree with `K` is an A-tree in which the cofinal branches of
+`K` give pairwise almost disjoint subtrees (`Kurepa/Product.lean`), and the conclusion of Theorem
+4.2 for this family rules out `ℵ₂` of them (`Kurepa.not_aleph_two_le_of_phiProp`).
 -/
 
 @[expose] public section
@@ -55,8 +60,8 @@ def IsKurepaNodeTree {β : Type} (T : Set (Node.{u} β)) : Prop :=
 /-- Moore 2009, §6 (ZFC): the conclusion of Theorem 4.2 implies that there are no Kurepa trees
 (here: Kurepa trees of sequences with countable alphabet). -/
 theorem not_isKurepaNodeTree (h : Thm42Conclusion.{u}) (β : Type) [Countable β]
-    (T : Set (Node.{u} β)) : ¬ IsKurepaNodeTree T := by
-  sorry
+    (T : Set (Node.{u} β)) : ¬ IsKurepaNodeTree T := fun ⟨hl, hlev, hcard⟩ ↦
+  Kurepa.not_aleph_two_le_mk_isCofinalBranch (fun γ _ ↦ h γ) hl hlev hcard
 
 /-- A set `b` of nodes of the set-theoretic tree `T` is a **cofinal branch**: a chain meeting
 every level `α < ω₁` (PaperLib's `Order.IsCofinalBranch hT ℵ₁`). -/
@@ -76,6 +81,8 @@ def IsKurepaTree (T : Type u) [PartialOrder T] : Prop :=
 (arbitrary Kurepa trees in `Type u`). -/
 theorem not_isKurepaTree (h : Thm42Conclusion.{u}) (T : Type u) [PartialOrder T] :
     ¬ IsKurepaTree T := by
-  sorry
+  rintro ⟨hω, -, hcard⟩
+  obtain ⟨K, hKl, hKlev, hle⟩ := Kurepa.exists_nodeTree hω
+  exact not_isKurepaNodeTree h ℕ K ⟨hKl, hKlev, hcard.trans hle⟩
 
 end Moore2009
