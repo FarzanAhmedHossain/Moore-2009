@@ -10,6 +10,7 @@ public import Moore2009.Thm11
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.CountrymanExistence
 public import PaperLib.SetTheory.BanachBiorthogonalConsistency.MartinsAxiom
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Main
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.NonStationary
 
 /-!
 # Moore 2009, Lemma 3.11 (`MA_ℵ₁`) and Remark 3.12 (ZFC)
@@ -45,11 +46,20 @@ For an `ℵ₁`-dense non stationary Countryman `C`, the lexicographic square `C
 `φ : C ×ₗ C ≃o C` (`Moore2009.lemma_3_11_iso`). Then `C₀ = φ[C × {c₀}]` works, the copies of `ℚ`
 being taken inside the fibres `φ[{c} × (c₀, ∞)]` and `φ[{c} × (−∞, c₀)]`
 (`Moore2009.isRoomyCopy_of_orderIso`). Every point of `C` is in the range of `φ`, which closes the
-gap. The added hypotheses are harmless for §5: by Fact 2.3 every Countryman line contains an
-`ℵ₁`-dense non stationary (Countryman) suborder.
+gap.
 
-**Remark 3.12** (ZFC): such a pair `C₀ ⊆ C` exists without `MA_ℵ₁`. We state it for some
-Countryman `C` (`Moore2009.remark_3_12`), with `C = D ×ₗ ℚ` for a Countryman `D`: then
+**Scope (a weakening).** `Moore2009.lemma_3_11` is proved only for `ℵ₁`-dense non stationary `C`;
+the paper states the lemma for every Countryman `C`. The general case is **not formalized**:
+Fact 2.3 gives an `ℵ₁`-dense non stationary Countryman suborder `S ⊆ C`, but the conclusion for
+`S` does not transfer to `C` (`IsLemma311Pair` asks for `C₀ ≃o C`, and for an `H` around every
+point of `C ∖ C₀`, including points outside `S`). What is proved for general `C` is the
+relativized form `Moore2009.lemma_3_11_suborder` (a roomy copy inside some uncountable
+`ℵ₁`-dense non stationary suborder of `C`). The interpretation `IsRoomyCopy` is our reading of
+what §5 uses, not the printed conclusion.
+
+**Remark 3.12** (ZFC): such a pair `C₀ ⊆ C` exists without `MA_ℵ₁`. We formalize it in the
+existential reading, for *some* Countryman `C` (`Moore2009.remark_3_12`); the reading "for the
+given `C`" is not formalized. The witness is `C = D ×ₗ ℚ` for a Countryman `D`: then
 `ℚ ×ₗ ℚ ≃o ℚ` gives `C ×ₗ ℚ ≃o C`, and `isRoomyCopy_of_orderIso` applies with `x₀ = 0`.
 -/
 
@@ -237,7 +247,9 @@ theorem lemma_3_11_iso (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal
     (isNonStationary_lexSquare hCd hCns) hC hCd hCns f
 
 /-- **Lemma 3.11** (Moore 2009; `MA_ℵ₁`), corrected: if `C` is an `ℵ₁`-dense non stationary
-Countryman line, there is `C₀ ⊆ C` in the sense of `IsRoomyCopy` (in particular, as printed). -/
+Countryman line, there is `C₀ ⊆ C` in the sense of `IsRoomyCopy` (in particular, as printed).
+This is a weakened form: the paper assumes only that `C` is Countryman (see the module
+docstring and `lemma_3_11_suborder`). -/
 theorem lemma_3_11 (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
     (hC : IsCountryman C) (hCd : IsAleph1Dense C) (hCns : IsNonStationary C) :
     ∃ C₀ : Set C, IsRoomyCopy C₀ := by
@@ -249,9 +261,21 @@ theorem lemma_3_11 (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}
   obtain ⟨c₀⟩ : Nonempty C := inferInstance
   exact ⟨_, isRoomyCopy_of_orderIso φ c₀⟩
 
-/-- **Remark 3.12** (Moore 2009; ZFC): without `MA_ℵ₁`, there is a Countryman line `C` with a
-suborder `C₀` as in Lemma 3.11 (in the strong form `IsRoomyCopy`): `C = D ×ₗ ℚ` for any
-Countryman `D`, using `ℚ ×ₗ ℚ ≃o ℚ`. -/
+/-- **Lemma 3.11** (`MA_ℵ₁`) for an arbitrary Countryman `C`, relativized: some uncountable
+`ℵ₁`-dense non stationary suborder `S ⊆ C` (Fact 2.3) has a roomy copy `C₀ ⊆ S`. -/
+theorem lemma_3_11_suborder (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
+    (hC : IsCountryman C) :
+    ∃ S : Set C, ¬ S.Countable ∧ IsAleph1Dense S ∧ IsNonStationary S ∧
+      ∃ C₀ : Set S, IsRoomyCopy C₀ := by
+  obtain ⟨S, hS, hSd, hSns⟩ := exists_aleph1Dense_nonStationary hC.isAronszajnLine
+  have hSu : Uncountable S := hSd.1
+  have hSC : IsCountryman S := hC.of_orderEmbedding (OrderEmbedding.subtype _) hSu
+  exact ⟨S, hS, hSd, hSns, lemma_3_11 hMA hSC hSd hSns⟩
+
+/-- **Remark 3.12** (Moore 2009; ZFC), existential reading: without `MA_ℵ₁`, there is a
+Countryman line `C` with a suborder `C₀` as in Lemma 3.11 (in the strong form `IsRoomyCopy`):
+`C = D ×ₗ ℚ` for any Countryman `D`, using `ℚ ×ₗ ℚ ≃o ℚ`. The reading "for the given Countryman
+`C`" is not formalized. -/
 theorem remark_3_12 :
     ∃ (C : Type u) (_ : LinearOrder C), IsCountryman C ∧ ∃ C₀ : Set C, IsRoomyCopy C₀ := by
   obtain ⟨D, _, hD⟩ := exists_isCountryman.{u}

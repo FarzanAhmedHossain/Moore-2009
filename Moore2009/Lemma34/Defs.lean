@@ -70,7 +70,13 @@ structure IsStandardForm (ιA : A ≃ Omega1.{u}) (ιC : C ≃ Omega1.{u})
 /-- **Definition 3.5** (Moore 2009), "fast enough": a club `E` is fast enough for `A` and `C`
 (with respect to the enumerations `ιA`, `ιC`) if whenever `⟨q_ξ : ξ < ω₁⟩` is a sequence of disjoint
 elements of `Q₀` which respect `E`, and `α < ω₁`, there are `ξ ≠ η` greater than `α` such that
-`q_ξ ∪ q_η` respects `E`. -/
+`q_ξ ∪ q_η` respects `E`.
+
+Interpretation: "disjoint" is read as disjointness of supports (`IsDisjointSeq`: disjoint
+domains and disjoint ranges). Under the weaker reading "disjoint as sets of pairs", the quantifier
+would range over more sequences and the property would be stronger. Lemma 3.6
+(`lemma_3_6`) and the c.c.c. of `Q` (`hasCCC_of_isFastEnough`) are both proved for the reading
+used here. -/
 def IsFastEnough (ιA : A ≃ Omega1.{u}) (ιC : C ≃ Omega1.{u}) (E : Set Omega1.{u}) : Prop :=
   ∀ q : Omega1.{u} → Finset (A × C), (∀ ξ, OrderCond (q ξ)) → IsDisjointSeq q →
     (∀ ξ, ∀ ε ∈ E, Respects ιA ιC (q ξ) ε) →

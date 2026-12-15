@@ -21,8 +21,10 @@ Moore's poset `Q` consists of the conditions of `Q₀` respecting a club `E` of 
 and its density lemma (`Univ.Minimality.isDenseSet_domSet`) uses, instead of elementarity, the
 closure properties `Univ.Minimality.IsGood` of the points of `E`, which hold on a club. We state
 Lemma 3.10 in this ZFC form: **there is a club `E₀` such that for every club `E ⊆ E₀` the sets
-are dense in `RespCond ιA ιC E`.** Moore's form follows, because the elementary ordinals for `A`,
-`C` (and a filtration witnessing non stationarity) satisfy these closure properties.
+are dense in `RespCond ιA ιC E`.** This is how Lemma 3.10 is used in Theorem 1.1
+(`Moore2009.theorem_1_1_of_orderEmbedding`). Moore's exact form (density for his club of
+elementary, fast enough ordinals) is not formalized: `IsGood` is relative to one fixed
+filtration, while an elementary submodel only contains some filtration.
 
 * `Moore2009.rangeSet`: Moore's `R_β`.
 * `Moore2009.lemma_3_10_dom`: the first half (proved from the MR package).

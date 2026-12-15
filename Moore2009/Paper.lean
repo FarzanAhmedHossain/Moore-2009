@@ -11,6 +11,7 @@ public import Moore2009.Thm13
 public import Moore2009.NoSouslin
 public import Moore2009.CountrymanPowers
 public import Moore2009.Lemma34
+public import Moore2009.Q0
 public import Moore2009.Lemma310
 public import Moore2009.Lemma311
 public import Moore2009.NoKurepa
@@ -38,9 +39,16 @@ theorem, claim and remark of the paper, in the order of the paper, and for each 
 * restates it, with a one-line proof from the Martinez-Ranero package
   (`Papers.martinez_ranero_wqo_aronszajn_lines_2011`, "the MR package"; its `Univ/` directory is a
   complete development of Moore 2009), or
-* points to the file of `Moore2009/` where it is stated and proved, or
+* points to the file of `Moore2009/` where it is stated and proved (with any correction or
+  change of reading noted at the item), or
 * explains why it is replaced (arguments in generic extensions) or not applicable
-  (metamathematical remarks, open questions).
+  (metamathematical remarks, open questions), or
+* marks it **PARTIAL**, saying exactly which part is proved and which is not.
+
+Everything in the import closure of this module is free of `sorry`. The one statement that is
+not proved (the `MA_ℵ₁` orientation lemma behind Theorem 1.1) is a named hypothesis
+(`Moore2009.CountrymanOrientation`); its open `MA_ℵ₁` form is in `Moore2009/Open/Orientation.lean`,
+which this module does not import.
 
 ## Conventions (bridges to the MR package and PaperLib)
 
@@ -69,9 +77,11 @@ open Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ
 
 /-! ## Abstract
 
-* "`η_C` is the direct limit of the finite lexicographic products `C × (−C) × … × (±C)`": see
-  `Moore2009/Bookkeeping.lean` (`etaLevel`, `etaLevel_mono`, `iUnion_etaLevel`,
-  `exists_etaLevel_orderIso`), in the `ζ_C^N` form of the paper's definition of `η_C`. -/
+* "`η_C` is the direct limit of the finite lexicographic products `C × (−C) × … × (±C)`":
+  *reformulated* (`ζ_C^N` form): see `Moore2009/Bookkeeping.lean` (`etaLevel`, `etaLevel_mono`,
+  `iUnion_etaLevel`, `exists_etaLevel_orderIso`). The levels are `ζ_C^N = (−C ⊕ {0} ⊕ C)^N`, as
+  in the paper's own definition of `η_C`; no statement relates them to the products of `±C`
+  named in the abstract. -/
 
 /-! ## §1 Introduction
 
@@ -110,9 +120,17 @@ theorem countable_of_embeds_both {C : Type u} [LinearOrder C] (hC : IsCountryman
 /-! * §1 (ZFC): "the Aronszajn lines cannot have a single element basis": see
   `Moore2009/Bookkeeping.lean` (`not_exists_one_element_basis`).
 * §1, remark "Theorem 1.1 is a strong form of [21, 2.1.12]": a citation (N/A).
-* **Theorem 1.1** (`MA_ℵ₁`), isomorphism form and basis clause: see `Moore2009/Thm11.lean`
-  (`theorem_1_1`, `theorem_1_1_basis`, and the orientation repair
-  `isCountryman_sumLex_or_sumLex_orderDual`).
+* **Theorem 1.1** (`MA_ℵ₁`), **PARTIAL**: see `Moore2009/Thm11.lean`. Moore's sketch has an
+  orientation gap (Lemma 3.6 needs `C ↪o A`; nothing supplies it).
+  - Proved from `MA_ℵ₁` alone: `theorem_1_1_of_orderEmbedding` (the isomorphism, given
+    `C ↪o A`).
+  - Proved from `MA_ℵ₁` plus the orientation lemma `hO : CountrymanOrientation` (for Countryman
+    `C`, `D`: `C ⊕ D` or `C ⊕ (−D)` is Countryman): `theorem_1_1` and `theorem_1_1_basis`.
+    Under `MA_ℵ₁` the orientation lemma is equivalent to the basis clause
+    (`isCountryman_sumLex_or_sumLex_orderDual_iff`); it is Todorčević's `MA_ℵ₁` basis theorem,
+    not proved in the paper. **Open**: its derivation from `MA_ℵ₁`
+    (`Moore2009/Open/Orientation.lean`, not imported here).
+  - Proved under PFA, unconditionally: `countrymanOrientation_of_pfa`, `theorem_1_1_of_pfa`.
 * Footnote 1: without "non stationary" Theorem 1.1 fails (Baumgartner [2]): a result of another
   paper, not formalized (N/A).
 * *Definition* of `ζ_C = −C ⊕ {0} ⊕ C` and `η_C` (eventually-`0` sequences of `ζ_C^ω`, lexicographic
@@ -190,6 +208,8 @@ theorem fact_2_3 {A : Type u} [LinearOrder A] (hA : Order.IsAronszajnLine A) :
 * Hypothesis (H): `Moore2009.HypH` (`Moore2009/Defs.lean`).
 * "(H) implies that `A` does not contain a Souslin suborder": see `Moore2009/NoSouslin.lean`
   (`not_hasSouslinSuborder_of_hypH`).
+* Remark after Definition 3.1, "`Q₀` fails the countable chain condition": `Moore2009/Q0.lean`
+  (`not_ccc_Q0`, ZFC: an uncountable antichain of one-point maps).
 * **Definition 3.1** (`Q₀`, order preserving finite partial maps under reverse inclusion) and
   **Definition 3.2** (respecting `δ`, respecting `E`): the MR package's
   `Univ.Minimality.OrderCond`, `Univ.Respects` and `Univ.Minimality.RespCond ιA ιC E` (the poset
@@ -208,8 +228,16 @@ theorem lemma_3_3 {A : Type u} [LinearOrder A] (hA : Order.IsAronszajnLine A)
 /-! * *Standard form* (proof of Lemma 3.4), **Lemma 3.4** ((H)), the fact that `C^{2n}` is a
   countable union of non decreasing relations, **Definition 3.5** (fast enough clubs, elementary
   ordinals), the claim that `Q` is c.c.c., **Lemma 3.6**: see `Moore2009/Lemma34.lean` and
-  `Moore2009/CountrymanPowers.lean`. (The MR package proves the c.c.c. of `Q` for Countryman `A`
-  directly: `Univ.Minimality.hasCCC`.)
+  `Moore2009/CountrymanPowers.lean`. **Erratum** (standard form): as printed, the claim that
+  every uncountable sequence of disjoint conditions of `Q₀` has an uncountable subsequence in
+  standard form is false (take `q_ξ = {(a_ξ, c_ξ), (a'_ξ, c'_ξ)}` with `Δ_A(a_ξ, a'_ξ)` bounded
+  and `Δ_C(c_ξ, c'_ξ) ≥ ξ`: item (2) fails on every uncountable `Γ`). It holds for sequences
+  that respect a club, the only case Moore uses (Lemma 3.4, proof of Lemma 3.7):
+  `exists_isStandardForm` has the extra hypotheses `hE`, `hqE`. *Reading* (Definition 3.5):
+  "disjoint elements of `Q₀`" is read as disjoint supports (`IsDisjointSeq`); under the
+  disjoint-graphs reading "fast enough" would be a stronger property. Lemma 3.6 and the c.c.c.
+  of `Q` are proved for the reading used. (The MR package proves the c.c.c. of `Q` for
+  Countryman `A` directly: `Univ.Minimality.hasCCC`.)
 * After Lemma 3.6, "if both `A` and `C` are Countryman, `MA_ℵ₁` and Lemma 3.10 give Theorem 1.1":
   see `Moore2009/Thm11.lean`, including the repair of the orientation step.
 * Remark "Baumgartner's forcing for adding a club by finite conditions also gives fast clubs":
@@ -225,10 +253,21 @@ theorem lemma_3_3 {A : Type u} [LinearOrder A] (hA : Order.IsAronszajnLine A)
   poset with countable elementary submodels as side conditions (Abraham–Shelah style). The
   ground-model ingredient "every standard-form sequence has a fast enough club `E_q⃗`" is stated
   in `Moore2009/Lemma34.lean` (`exists_club_isFastEnoughFor`).
-* **Lemma 3.10** (density): see `Moore2009/Lemma310.lean`.
-* **Lemma 3.11** (`MA_ℵ₁`) and **Remark 3.12** (ZFC): see `Moore2009/Lemma311.lean` (the printed
-  statement is trivially true; the file states the form used in §5 and repairs the
-  justification). -/
+* **Lemma 3.10** (density): see `Moore2009/Lemma310.lean`, in ZFC form: there is a club `E₀`
+  such that the sets `D_α`, `R_β` are dense for every club `E ⊆ E₀` (the form used for
+  Theorem 1.1); Moore's exact club of elementary ordinals is not formalized.
+* **Lemma 3.11** (`MA_ℵ₁`), **PARTIAL**: see `Moore2009/Lemma311.lean`.
+  - As printed it is trivially true (`lemma_3_11_printed`, `C₀ = C`); the file states the
+    form used in §5, `IsRoomyCopy` (our interpretation).
+  - **Erratum**: Moore's proof gives only `C ×ₗ ℚ ↪o C` (`lemma_3_11_embedding`), with a
+    surjectivity gap; `C ×ₗ ℚ ≃o C` is false for `ℵ₁`-dense `C`
+    (`not_nonempty_lexProd_rat_orderIso`). The repair uses `C ×ₗ C ≃o C` (`lemma_3_11_iso`).
+  - `lemma_3_11` is proved only for `C` that is also `ℵ₁`-dense and non stationary (added
+    hypotheses `hCd`, `hCns`); for arbitrary Countryman `C` only the relativized form
+    `lemma_3_11_suborder` (a roomy copy inside an uncountable suborder) is proved. The general
+    case is not formalized: Fact 2.3 does not transfer the conclusion from a suborder to `C`.
+* **Remark 3.12** (ZFC): `remark_3_12`, in the existential reading (for *some* Countryman `C`,
+  namely `D ×ₗ ℚ`); the reading for a given `C` is not formalized. -/
 
 /-- §3, the (H)-embedding step behind Theorem 1.3 (PFA), in the MR package's form
 (`Univ.embedOfH`): if `A` is Aronszajn, `D` is an `ℵ₁`-dense non stationary Countryman line and
@@ -247,12 +286,19 @@ theorem embed_of_hypH (hPFA : Forcing.ProperForcingAxiom.{u}) {A D : Type u} [Li
 * *Definition* of `±F` (subtrees lex-embeddable into `±C`): `Univ.orientedFamily T C` and
   `Univ.orientedFamily T Cᵒᵈ`. -/
 
-/-- §4 (ZFC): `±F ⊆ ∓F^⊥`, here `−F ⊆ (+F)^⊥` (the other inclusion is the same statement for
-`−C`, also Countryman). -/
+/-- §4 (ZFC): `±F ⊆ ∓F^⊥`, first sign: `−F ⊆ (+F)^⊥`. -/
 theorem orientedFamily_orderDual_subset_perp' {β : Type} [LinearOrder β] {C : Type u}
     [LinearOrder C] (hC : IsCountryman C) (T : Set (Node.{u} β)) :
     orientedFamily T Cᵒᵈ ⊆ perp T (orientedFamily T C) :=
   Universality.orientedFamily_orderDual_subset_perp hC T
+
+/-- §4 (ZFC): `±F ⊆ ∓F^⊥`, second sign: `+F ⊆ (−F)^⊥` (the first sign for `−C`, transported
+along `−(−C) ≃o C`). -/
+theorem orientedFamily_subset_perp_orderDual' {β : Type} [LinearOrder β] {C : Type u}
+    [LinearOrder C] (hC : IsCountryman C) (T : Set (Node.{u} β)) :
+    orientedFamily T C ⊆ perp T (orientedFamily T Cᵒᵈ) := by
+  have h := Universality.orientedFamily_orderDual_subset_perp hC.orderDual T
+  rwa [Universality.orientedFamily_orderDual_orderDual] at h
 
 /-- **Theorem 4.2** (Moore 2009, from [KLMV]; PFA), for Aronszajn trees of sequences `T ⊆ β^{<ω₁}`
 with `β` countable: for every family `F` of subtrees of `T` there are `U_ξ ∈ F ∪ {∅}`,
@@ -297,11 +343,11 @@ theorem downClosure_mem_orientedFamily' (hPFA : Forcing.ProperForcingAxiom.{u}) 
 The construction of §5 (closed subtrees `U_ξ`, signs `σ_ξ`, maps `f_ξ`, the sets `Û_ξ`, the
 extension of `f_ξ` through `C₀` from Lemma 3.11, the map `Φ : T → η_C` and the proof that `Φ`
 preserves order) is formalized in the MR package's `Univ/Universality/` (`SignedCover`, `stage`,
-`step`, `phiMap`, `phiMap_strictMono`, `phiMapEmb`, `exists_signedCover`), along a repaired route:
-the inline claims "every interval of `Û_ξ` disjoint from `U_ξ` is countable" and "`f_ξ` extends to
-`Û_ξ`" are replaced by the closure `cl` of unions of the `U_ξ` and `Ŵ ∈ σF`
-(`Univ.Universality.hatW_mem_perp`, `cl_mem_perp`, `biUnion_mem_perp`), with a strict stopping
-rule. The conclusion is Theorem 1.2 (`theorem_1_2` above). -/
+`step`, `phiMap`, `phiMap_strictMono`, `phiMapEmb`, `exists_signedCover`), along a repaired route.
+*Replaced* (no Lean statement): the inline claims "every interval of `Û_ξ` disjoint from `U_ξ` is
+countable" and "`f_ξ` extends to `Û_ξ`" are replaced by the closure `cl` of unions of the `U_ξ`
+and `Ŵ ∈ σF` (`Univ.Universality.hatW_mem_perp`, `cl_mem_perp`, `biUnion_mem_perp`), with a
+strict stopping rule. The conclusion is Theorem 1.2 (`theorem_1_2` above). -/
 
 /-! ## §6 Concluding remarks and questions
 

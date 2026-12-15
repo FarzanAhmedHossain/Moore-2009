@@ -19,54 +19,96 @@ does one of three things:
 
 ## Status
 
-This is a skeleton. Every statement is in place, and the item files still contain `sorry`
-placeholders (see the table).
+Everything imported by `Moore2009/Paper.lean` (the default target `Moore2009`) is free of
+`sorry`, and every theorem in it depends only on the axioms `propext`, `Classical.choice` and
+`Quot.sound`. One item is **partial**: Theorem 1.1 is proved from `MA_ℵ1` plus an explicitly
+named orientation hypothesis, and unconditionally under PFA. The missing `MA_ℵ1` lemma is stated
+with a `sorry` in `Moore2009/Open/Orientation.lean`, which lives in the separate, non-default
+library `Moore2009Open` and is not imported by the index.
+
+Proofs follow Moore 2009 unless noted in the table or in the files' docstrings. Many items reuse
+the MR package's proofs.
 
 ## Item → Lean map
 
 Paths without a directory are in the MR package. "Paper" means a restatement in
-`Moore2009/Paper.lean`.
+`Moore2009/Paper.lean`. Statuses: **proved**; **proved-corrected** (the printed statement or
+proof is wrong; the corrected form is proved); **replaced** (explained); **N/A**
+(metamathematical or informal); **partial**; **open**.
 
 | Paper item | Hyp. | Lean | Status |
 |---|---|---|---|
-| Abstract: η_C as a direct limit | ZFC | `Bookkeeping.lean`: `etaLevel`, `iUnion_etaLevel`, `exists_etaLevel_orderIso` | iso open |
-| §1: Aronszajn line, Countryman line (defs) | — | `Order.IsAronszajnLine`, `IsCountryman` | done |
-| §1: PFA ⇒ MA_ℵ1 | — | Paper `martinsAxiom_of_pfa` | done |
-| §1: two-element basis [10] | PFA | Paper `two_element_basis` | done |
-| §1: Countryman lines exist; Countryman ⇒ Aronszajn | ZFC | Paper `exists_countryman`, `isAronszajnLine_of_isCountryman` | done |
-| §1: no uncountable order embeds into C and −C | ZFC | Paper `countable_of_embeds_both` | done |
-| §1: no one-element basis | ZFC | `Bookkeeping.lean`: `not_exists_one_element_basis` | done |
-| Theorem 1.1 | MA_ℵ1 | `Thm11.lean`: `theorem_1_1`, `theorem_1_1_of_orderEmbedding`, `theorem_1_1_basis`, `isCountryman_sumLex_or_sumLex_orderDual` | basis proved from orientation lemma; rest open |
-| ζ_C, η_C (defs) | — | `MooreZeta`, `MooreEta` | done |
-| Theorem 1.2 | PFA | Paper `theorem_1_2` | done |
-| η_C is Aronszajn | ZFC | Paper `isAronszajnLine_mooreEta` | done |
-| Theorem 1.3 | PFA | `Thm13.lean`: `theorem_1_3`, `theorem_1_3_some`, `theorem_1_3_iff` | done |
-| §2: \|A\| = ℵ1; a_α order preserving | ZFC | Paper `mk_eq_aleph_one`, `firstDiffLt_charSeq` | done |
-| Fact 2.1 | ZFC | Paper `fact_2_1` | done |
-| Fact 2.2 (corrected) | ZFC | Paper `fact_2_2` | done |
-| T_A | ZFC | Paper `exists_lineTree'` | done |
-| Fact 2.3 | ZFC | Paper `fact_2_3` | done |
-| Fact 2.4 | ZFC | `NoSouslin.lean`: `fact_2_4`, `fact_2_4_tree`, `fact_2_4_iff` | open |
-| (H); "(H) ⇒ no Souslin suborder" | ZFC | `Defs.lean`: `HypH`; `NoSouslin.lean`: `not_hasSouslinSuborder_of_hypH` | open |
-| Definitions 3.1, 3.2 | — | `OrderCond`, `Respects`, `RespCond` | done |
-| Lemma 3.3 | ZFC | Paper `lemma_3_3` | done |
-| Standard form; Lemma 3.4 | (H) | `Lemma34.lean`: `IsStandardForm`, `exists_isStandardForm`, `lemma_3_4` | open |
-| C^{2n} is a countable union of chains | ZFC | `CountrymanPowers.lean` | open |
-| Definition 3.5; elementary ordinals; Q is c.c.c. | (H) | `Lemma34.lean`: `IsFastEnough`, `IsElementaryOrdinal`, `exists_club_isElementaryOrdinal`, `hasCCC_of_isFastEnough` | open |
-| Lemma 3.6 | ZFC | `Lemma34.lean`: `lemma_3_6` | open |
-| Club E_q fast enough for a sequence | (H) | `Lemma34.lean`: `exists_club_isFastEnoughFor` | open |
-| Lemma 3.7, Remark 3.8, Δ-equivalence, Claim 3.9 | V[G] | replaced by `Univ.embedOfH` (Paper `embed_of_hypH`) | documented |
-| Lemma 3.10 | ZFC | `Lemma310.lean`: `lemma_3_10_dom` (done), `lemma_3_10_range`, `lemma_3_10` | range half open |
-| Lemma 3.11, Remark 3.12 | MA_ℵ1 / ZFC | `Lemma311.lean`: `lemma_3_11_printed` (done), `lemma_3_11_iso`, `lemma_3_11`, `remark_3_12` | open |
-| §4: subtree; Definition 4.1 and remarks | ZFC | `IsSubtree`, `perp`; `Bookkeeping.lean`: `IsPredense`, `isSubtree_inter`, `isPredense_union_perp`, `subset_perp_perp` | done |
-| ±F ⊆ ∓F^⊥ | ZFC | Paper `orientedFamily_orderDual_subset_perp'` | done |
-| Theorems 4.2, 4.3; Lemma 4.4 | PFA | Paper `theorem_4_2`, `theorem_4_3`, `lemma_4_4`, `lemma_4_4'`, `downClosure_mem_orientedFamily'` | done (sequence trees) |
-| §5: Φ : T → η_C | PFA | `Univ/Universality/` (repaired route) | done |
-| Proposition 6.1 (corrected) | PFA | Paper `proposition_6_1` | done |
-| Fragmented lines; rank | PFA | `IsFragmented`; `CRank.theorem_4_3` | done ([MR] version of the rank) |
-| Conjecture 6.2 | PFA | Paper `conjecture_6_2` | done (Martinez-Ranero) |
-| Conclusion of Thm 4.2 ⇒ no Kurepa trees | ZFC | `NoKurepa.lean`: `not_isKurepaNodeTree`, `not_isKurepaTree` | open |
-| Consistency-strength remarks, open questions, footnote 1, Q^C bqo route | — | documented in Paper | N/A |
+| Abstract: η_C as a direct limit | ZFC | `Bookkeeping.lean`: `etaLevel`, `etaLevel_mono`, `iUnion_etaLevel`, `exists_etaLevel_orderIso` | proved (reformulated: levels ζ_C^N, not products of ±C) |
+| §1: Aronszajn line, Countryman line (defs) | — | `Order.IsAronszajnLine`, `IsCountryman` | proved (defs) |
+| §1: PFA ⇒ MA_ℵ1 | — | Paper `martinsAxiom_of_pfa` | proved |
+| §1: two-element basis [10] | PFA | Paper `two_element_basis` | proved |
+| §1: Countryman lines exist; Countryman ⇒ Aronszajn | ZFC | Paper `exists_countryman`, `isAronszajnLine_of_isCountryman` | proved |
+| §1: no uncountable order embeds into C and −C | ZFC | Paper `countable_of_embeds_both` | proved |
+| §1: no one-element basis | ZFC | `Bookkeeping.lean`: `not_exists_one_element_basis` | proved |
+| Theorem 1.1: isomorphism given C ↪ A | MA_ℵ1 | `Thm11.lean`: `theorem_1_1_of_orderEmbedding` | proved |
+| Theorem 1.1: full statement and basis clause | MA_ℵ1 | `Thm11.lean`: `theorem_1_1`, `theorem_1_1_basis` (hypothesis `CountrymanOrientation`); `theorem_1_1_of_pfa`, `countrymanOrientation_of_pfa` | **partial**: proved from MA_ℵ1 + orientation lemma, and under PFA; orientation lemma from MA_ℵ1 **open** (`Open/Orientation.lean`) |
+| ζ_C, η_C (defs) | — | `MooreZeta`, `MooreEta` | proved (defs) |
+| Theorem 1.2 | PFA | Paper `theorem_1_2` | proved |
+| η_C is Aronszajn | ZFC | Paper `isAronszajnLine_mooreEta` | proved |
+| Theorem 1.3 (and "equivalently any") | PFA | `Thm13.lean`: `theorem_1_3`, `theorem_1_3_some`, `theorem_1_3_iff` | proved |
+| §2: \|A\| = ℵ1; a_α order preserving | ZFC | Paper `mk_eq_aleph_one`, `firstDiffLt_charSeq` | proved |
+| §2: points have countable cofinality/coinitiality | ZFC | `EmbedOfH.exists_countable_cofinal'`, `exists_countable_coinitial'` | proved |
+| Fact 2.1 | ZFC | Paper `fact_2_1` | proved |
+| Fact 2.2 | ZFC | Paper `fact_2_2` | proved-corrected (bound `min(E ∖ (min(α,β)+1))`) |
+| T_A | ZFC | Paper `exists_lineTree'` | proved |
+| ℵ1-dense, non stationary (defs) | — | `IsAleph1Dense`, `IsNonStationary` | proved (defs) |
+| Fact 2.3 | ZFC | Paper `fact_2_3` | proved |
+| Fact 2.4 and its "equivalently" | ZFC | `NoSouslin.lean`: `fact_2_4`, `fact_2_4_tree`, `fact_2_4_iff` | proved |
+| (H); "(H) ⇒ no Souslin suborder" | ZFC | `Defs.lean`: `HypH`; `NoSouslin.lean`: `not_hasSouslinSuborder_of_hypH` | proved |
+| Definitions 3.1, 3.2 (and footnote 2) | — | `OrderCond`, `Respects`, `RespCond` | proved (defs) |
+| "Q0 fails the c.c.c." | ZFC | `Q0.lean`: `not_ccc_Q0` | proved |
+| Lemma 3.3 | ZFC | Paper `lemma_3_3` | proved |
+| Standard form | (H) | `Lemma34.lean`: `IsStandardForm`, `exists_isStandardForm` | proved-corrected (needs the sequence to respect a club) |
+| Lemma 3.4 | (H) | `Lemma34.lean`: `lemma_3_4` | proved |
+| C^{2n} is a countable union of chains | ZFC | `CountrymanPowers.lean`: `isCountableChainUnion_pi`, `isCountableChainUnion_pi_prod` | proved |
+| Definition 3.5; elementary ordinals; Q is c.c.c. | (H) | `Lemma34.lean`: `IsFastEnough`, `IsElementaryOrdinal`, `exists_club_isElementaryOrdinal`, `hasCCC_of_isFastEnough` | proved ("disjoint" read as disjoint supports) |
+| Lemma 3.6 | ZFC | `Lemma34.lean`: `lemma_3_6` | proved |
+| Club E_q fast enough for a sequence | (H) | `Lemma34.lean`: `exists_club_isFastEnoughFor` | proved |
+| "A, C Countryman: MA_ℵ1 + Lemma 3.10 give Thm 1.1" | MA_ℵ1 | `Thm11.lean` | partial (see Theorem 1.1) |
+| Remark: Baumgartner's club forcing gives fast clubs | — | — | N/A (alternative method, not formalized) |
+| Lemma 3.7, Remark 3.8, Δ-equivalence, Claim 3.9 | V[G] | Paper `embed_of_hypH` (`Univ.embedOfH`) | replaced (generic extensions are not expressible; one PFA application with side conditions instead) |
+| Lemma 3.10 | ZFC | `Lemma310.lean`: `lemma_3_10_dom`, `lemma_3_10_range`, `lemma_3_10` | proved (ZFC form: every club below some E0) |
+| Lemma 3.11 | MA_ℵ1 | `Lemma311.lean`: `lemma_3_11_printed`, `lemma_3_11_embedding`, `not_nonempty_lexProd_rat_orderIso`, `lemma_3_11_iso`, `lemma_3_11`, `lemma_3_11_suborder` | **partial**, proved-corrected: printed form trivial; proof's C×ℚ step corrected to C×C; roomy form proved for ℵ1-dense non stationary C, and relativized to a suborder for general C; general C not formalized |
+| Remark 3.12 | ZFC | `Lemma311.lean`: `remark_3_12` | proved (existential reading: for some Countryman C) |
+| §4: subtree; Definition 4.1 and remarks | ZFC | `IsSubtree`, `perp`; `Bookkeeping.lean`: `IsPredense`, `isSubtree_inter`, `isPredense_union_perp`, `subset_perp_perp` | proved |
+| ±F ⊆ ∓F^⊥ | ZFC | Paper `orientedFamily_orderDual_subset_perp'`, `orientedFamily_subset_perp_orderDual'` | proved |
+| Theorems 4.2, 4.3; Lemma 4.4 | PFA | Paper `theorem_4_2`, `theorem_4_3`, `lemma_4_4`, `lemma_4_4'`, `downClosure_mem_orientedFamily'` | proved (trees of sequences T ⊆ β^{<ω1}) |
+| §5: Φ : T → η_C | PFA | `Univ/Universality/` | proved, along a repaired route |
+| §5 inline claims on Û_ξ | PFA | — | replaced (by the `cl`/`Ŵ` route; see Paper §5) |
+| Proposition 6.1 | PFA | Paper `proposition_6_1` | proved-corrected (misprint C ↦ η_C) |
+| Fragmented lines; rank | PFA | `IsFragmented`; `CRank.theorem_4_3` | proved (Martinez-Ranero's version of the rank; Moore gives no definition) |
+| Conjecture 6.2 | PFA | Paper `conjecture_6_2` | proved (Martinez-Ranero) |
+| Q^C bqo route to Conjecture 6.2 | PFA | — | N/A (proposed lemma, not a claim) |
+| Conclusion of Thm 4.2 ⇒ no Kurepa trees | ZFC | `NoKurepa.lean`: `not_isKurepaNodeTree`, `not_isKurepaTree` | proved |
+| Remarks on PFA, Woodin's model, footnote 1, [21] citation, analogies | — | documented in Paper | N/A |
+| Consistency-strength remarks; open questions | — | documented in Paper | N/A |
+
+## Errata found
+
+- **Fact 2.2**: the bound `Δ_A(α, β) < min(E ∖ α)` fails when `α ∈ E`; the correct bound (the
+  one used for `T_A`) is `min(E ∖ (min(α, β) + 1))`.
+- **Theorem 1.1, orientation gap**: the sketch applies Lemma 3.6, which needs `C` to embed into
+  `A`; nothing in the paper supplies this (for `A ≅ −C` the poset need not be c.c.c.). The gap is
+  exactly the `MA_ℵ1` basis clause (`isCountryman_sumLex_or_sumLex_orderDual_iff`).
+- **Standard form** (proof of Lemma 3.4): false for arbitrary uncountable sequences of disjoint
+  conditions; true for sequences respecting a club, which is how it is used.
+- **Lemma 3.11**: the printed conclusion is trivially satisfied by `C0 = C`; the proof only
+  produces `C ×ₗ ℚ ↪o C` (surjectivity gap), and `C ×ₗ ℚ ≃o C` is false for `ℵ1`-dense `C`.
+  The repair uses `C ×ₗ C ≃o C`.
+- **Proposition 6.1**: "bi-embeddable with `C`" in the first alternative is a misprint for
+  `η_C` (`η_C` itself is a counterexample to the printed form).
+
+## Open items
+
+- `Moore2009/Open/Orientation.lean`, `countrymanOrientation_of_ma`: under `MA_ℵ1`, for
+  Countryman `C`, `D`, `C ⊕ D` or `C ⊕ (−D)` is Countryman. This is equivalent under `MA_ℵ1` to
+  the basis clause of Theorem 1.1 and is not proved in the paper. With it, `theorem_1_1_ma` and
+  `theorem_1_1_basis_ma` in the same file would be unconditional.
 
 ## Building
 
@@ -76,7 +118,8 @@ This needs the toolchain in `lean-toolchain` (Lean v4.36.0) and the two dependen
 
 ```sh
 lake exe cache get   # Mathlib cache, if available
-lake build Moore2009
+lake build Moore2009          # the verified library (warnings are errors)
+lake build Moore2009Open      # optional: the open statement (reports one `sorry`)
 ```
 
 To check a single file, run `lake env lean Moore2009/<File>.lean`.

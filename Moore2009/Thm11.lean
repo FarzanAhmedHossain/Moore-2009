@@ -8,10 +8,12 @@ module
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Countryman
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.DefsLine
 public import PaperLib.SetTheory.BanachBiorthogonalConsistency.MartinsAxiom
+public import PaperLib.SetTheory.IteratedProperForcing.ProperForcingAxiom
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.Main
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.MA
 import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.ChainClub
 import Moore2009.Lemma310
+import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Moore
 
 /-!
 # Moore 2009, Theorem 1.1 (`MA_ℵ₁`)
@@ -50,13 +52,17 @@ The proof here is split accordingly.
   (`Moore2009.isCountryman_sumLex_or_sumLex_orderDual_iff`), so the orientation lemma is
   exactly the missing input. It is Todorčević's `MA_ℵ₁` basis theorem for Countryman lines
   (Moore points to *Walks on ordinals*, 2.1.12, for the analogous argument); it is not proved in
-  Moore's paper, nor in the MR package (which has the basis clause only under PFA), and **it is
-  the one statement of this file that is still `sorry`**.
+  Moore's paper, nor in the MR package (which has the basis clause only under PFA). **It is not
+  proved here**: this file takes it as an explicit hypothesis (`Moore2009.CountrymanOrientation`),
+  proves it under PFA (`Moore2009.countrymanOrientation_of_pfa`), and states its `MA_ℵ₁` form,
+  with a `sorry`, in `Moore2009/Open/Orientation.lean` (outside the index's import closure).
 
-* `Moore2009.isCountryman_sumLex_or_sumLex_orderDual`: the orientation lemma (`MA_ℵ₁`; open).
-* `Moore2009.theorem_1_1_basis`: the basis clause of Theorem 1.1 (`MA_ℵ₁`).
-* `Moore2009.theorem_1_1_of_orderEmbedding`: the isomorphism, given `C ↪o A` (`MA_ℵ₁`).
-* `Moore2009.theorem_1_1`: **Theorem 1.1**.
+* `Moore2009.CountrymanOrientation`: the orientation lemma, as a proposition;
+  `Moore2009.countrymanOrientation_of_pfa`: it holds under PFA.
+* `Moore2009.theorem_1_1_basis`: the basis clause of Theorem 1.1 (`MA_ℵ₁` + orientation).
+* `Moore2009.theorem_1_1_of_orderEmbedding`: the isomorphism, given `C ↪o A` (`MA_ℵ₁`; complete).
+* `Moore2009.theorem_1_1`: **Theorem 1.1** (`MA_ℵ₁` + orientation);
+  `Moore2009.theorem_1_1_of_pfa`: Theorem 1.1 under PFA, unconditionally.
 -/
 
 @[expose] public section
@@ -79,7 +85,7 @@ theorem orderEmbedding_of_isCountryman_sumLex
       fun _ _ h ↦ Sum.Lex.inl_lt_inl_iff.mpr h
   let j := PaperLib.Order.Laver.inrEmb C X
   have hS : Uncountable (Set.range j) := j.orderIso.toEquiv.uncountable_iff.mp hX
-  obtain ⟨g⟩ := mooreMinimality hMA _ h _ hS
+  obtain ⟨g⟩ := Univ.mooreMinimality hMA _ h _ hS
   exact ⟨i.trans (g.trans j.orderIso.symm.toOrderEmbedding)⟩
 
 /-- If `C` embeds into a Countryman line `D`, then `C ⊕ D` is Countryman: it embeds into the
@@ -120,25 +126,36 @@ theorem isCountryman_sumLex_or_sumLex_orderDual_iff
     · exact Or.inr (isCountryman_sumLex_of_orderEmbedding hD.orderDual
         ((OrderIso.dualDual C).toOrderEmbedding.trans f.dual))
 
-/-- The orientation lemma used to repair the proof of **Theorem 1.1** (Todorčević; `MA_ℵ₁`): if
-`C` and `D` are Countryman lines, then the lexicographic sum `C ⊕ D` or the lexicographic sum
-`C ⊕ (−D)` is Countryman. By `isCountryman_sumLex_or_sumLex_orderDual_iff` it is equivalent to
-the basis clause of Theorem 1.1; it is the input Moore's sketch leaves implicit (see the module
-docstring) and is not yet proved here. -/
-theorem isCountryman_sumLex_or_sumLex_orderDual
-    (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
-    {C D : Type u} [LinearOrder C] [LinearOrder D] (hC : IsCountryman C) (hD : IsCountryman D) :
-    IsCountryman (C ⊕ₗ D) ∨ IsCountryman (C ⊕ₗ Dᵒᵈ) := by
-  sorry
+/-- The orientation lemma used to repair the proof of **Theorem 1.1** (Todorčević; `MA_ℵ₁`), as a
+proposition: for all Countryman lines `C` and `D` in `Type u`, the lexicographic sum `C ⊕ D` or
+the lexicographic sum `C ⊕ (−D)` is Countryman. By `isCountryman_sumLex_or_sumLex_orderDual_iff`
+it is equivalent under `MA_ℵ₁` to the basis clause of Theorem 1.1. It is the input Moore's sketch
+leaves implicit (see the module docstring). Its derivation from `MA_ℵ₁` is **not proved** in this
+library: it is stated, with a `sorry`, in `Moore2009/Open/Orientation.lean`, which is outside
+the import closure of `Moore2009.Paper`. Here it is an explicit hypothesis. It holds under PFA
+(`countrymanOrientation_of_pfa`). -/
+def CountrymanOrientation : Prop :=
+  ∀ (C D : Type u) [LinearOrder C] [LinearOrder D], IsCountryman C → IsCountryman D →
+    IsCountryman (C ⊕ₗ D) ∨ IsCountryman (C ⊕ₗ Dᵒᵈ)
 
-/-- **Theorem 1.1** (Moore 2009; `MA_ℵ₁`), the basis clause: if `C` is a Countryman line, then
-`C` and `−C` form a two element basis for the Countryman lines, i.e. every Countryman line `D`
-contains an isomorphic copy of `C` or of `−C`. -/
+/-- PFA implies the orientation lemma, via the PFA basis theorem of the MR package
+(`theorem_1_3`: every Aronszajn line contains `C` or `−C`). -/
+theorem countrymanOrientation_of_pfa (hPFA : Forcing.ProperForcingAxiom.{u}) :
+    CountrymanOrientation.{u} := fun _ _ _ _ hC hD ↦
+  (isCountryman_sumLex_or_sumLex_orderDual_iff hPFA.martinsAxiom_aleph_one hD).mpr
+    (Papers.martinez_ranero_wqo_aronszajn_lines_2011.theorem_1_3 hPFA hC hD.isAronszajnLine)
+
+/-- **Theorem 1.1** (Moore 2009; `MA_ℵ₁`), the basis clause, **conditional on the orientation
+lemma** `hO`: if `C` is a Countryman line, then `C` and `−C` form a two element basis for the
+Countryman lines, i.e. every Countryman line `D` contains an isomorphic copy of `C` or of `−C`.
+(Under `MA_ℵ₁` the hypothesis `hO` is equivalent to the conclusion for all pairs, see
+`isCountryman_sumLex_or_sumLex_orderDual_iff`; so this records the reduction, not a proof of the
+basis clause from `MA_ℵ₁` alone.) -/
 theorem theorem_1_1_basis (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
+    (hO : CountrymanOrientation.{u})
     {C : Type u} [LinearOrder C] (hC : IsCountryman C) {D : Type u} [LinearOrder D]
     (hD : IsCountryman D) : Nonempty (C ↪o D) ∨ Nonempty (Cᵒᵈ ↪o D) :=
-  (isCountryman_sumLex_or_sumLex_orderDual_iff hMA hD).mp
-    (isCountryman_sumLex_or_sumLex_orderDual hMA hC hD)
+  (isCountryman_sumLex_or_sumLex_orderDual_iff hMA hD).mp (hO C D hC hD)
 
 /-- The core of **Theorem 1.1** (Moore 2009; `MA_ℵ₁`): if `A` and `C` are `ℵ₁`-dense non
 stationary Countryman lines and `C` is isomorphic to a suborder of `A`, then `A` and `C` are
@@ -261,16 +278,27 @@ theorem isNonStationary_orderDual (hC : IsNonStationary C) : IsNonStationary C�
 
 end Dual
 
-/-- **Theorem 1.1** (Moore 2009; `MA_ℵ₁`): every two `ℵ₁`-dense non stationary Countryman lines
-are either isomorphic or reverse isomorphic. -/
+/-- **Theorem 1.1** (Moore 2009; `MA_ℵ₁`), **conditional on the orientation lemma** `hO`: every
+two `ℵ₁`-dense non stationary Countryman lines are either isomorphic or reverse isomorphic. -/
 theorem theorem_1_1 (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
+    (hO : CountrymanOrientation.{u})
     {A C : Type u} [LinearOrder A] [LinearOrder C]
     (hA : IsCountryman A) (hAd : IsAleph1Dense A) (hAns : IsNonStationary A)
     (hC : IsCountryman C) (hCd : IsAleph1Dense C) (hCns : IsNonStationary C) :
     Nonempty (A ≃o C) ∨ Nonempty (A ≃o Cᵒᵈ) := by
-  rcases theorem_1_1_basis hMA hC hA with h | h <;> obtain ⟨f⟩ := h
+  rcases theorem_1_1_basis hMA hO hC hA with h | h <;> obtain ⟨f⟩ := h
   · exact Or.inl (theorem_1_1_of_orderEmbedding hMA hA hAd hAns hC hCd hCns f)
   · exact Or.inr (theorem_1_1_of_orderEmbedding hMA hA hAd hAns hC.orderDual
       (isAleph1Dense_orderDual hCd) (isNonStationary_orderDual hCns) f)
+
+/-- **Theorem 1.1** under PFA (unconditional): every two `ℵ₁`-dense non stationary Countryman
+lines are either isomorphic or reverse isomorphic. -/
+theorem theorem_1_1_of_pfa (hPFA : Forcing.ProperForcingAxiom.{u})
+    {A C : Type u} [LinearOrder A] [LinearOrder C]
+    (hA : IsCountryman A) (hAd : IsAleph1Dense A) (hAns : IsNonStationary A)
+    (hC : IsCountryman C) (hCd : IsAleph1Dense C) (hCns : IsNonStationary C) :
+    Nonempty (A ≃o C) ∨ Nonempty (A ≃o Cᵒᵈ) :=
+  theorem_1_1 hPFA.martinsAxiom_aleph_one (countrymanOrientation_of_pfa hPFA) hA hAd hAns hC hCd
+    hCns
 
 end Moore2009
