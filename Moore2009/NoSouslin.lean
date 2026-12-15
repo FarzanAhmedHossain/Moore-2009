@@ -6,7 +6,7 @@ Authors: Farzan Ahmed Hossain
 module
 
 public import Moore2009.Defs
-public import Moore2009.Souslin.Line
+public import Moore2009.Souslin.Tree
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Univ.Minimality.LineTree
 public import PaperLib.Topology.Order.SuslinLine.Defs
 
@@ -28,6 +28,9 @@ J. T. Moore, *A universal Aronszajn line*, Math. Res. Lett. 16 (2009), 121–131
 
 The MR package proves the tree form only under MA(ℵ₁) (`Univ.Minimality.exists_antichain`, via
 Suslin's Hypothesis) and for special trees (`Univ.Minimality.exists_antichain_of_isSpecialTree`).
+The ZFC proofs here are in `Moore2009/Souslin/`: a maximal family of weakly separated pairs is
+uncountable in an Aronszajn line (`Souslin.exists_uncountable_sep`), and one chain of the
+countable chain cover of `C × C` turns it into uncountably many disjoint intervals.
 -/
 
 @[expose] public section
@@ -64,8 +67,8 @@ theorem fact_2_4_tree {C : Type u} [LinearOrder C] (hC : IsCountryman C) (ι : C
     {E : Set Omega1.{u}} (hE : IsClub E)
     (hΔ : ∀ x y, x ≠ y → deltaA ι x y < nextE E (min (ι x) (ι y)))
     {X : Set (Node.{u} Bool)} (hX : X ⊆ lineTree ι E) (hXc : ¬ X.Countable) :
-    ∃ X₀ ⊆ X, ¬ X₀.Countable ∧ IsAntichain (· ≤ ·) X₀ := by
-  sorry
+    ∃ X₀ ⊆ X, ¬ X₀.Countable ∧ IsAntichain (· ≤ ·) X₀ :=
+  Souslin.exists_antichain_of_isCountryman hC hE hΔ hX hXc
 
 /-- The "Equivalently" of **Fact 2.4** (Moore 2009; ZFC), for an arbitrary Aronszajn line `A`:
 `A` contains no Souslin suborder iff every uncountable subset of its tree `T_A` contains an
@@ -75,7 +78,11 @@ theorem fact_2_4_iff {A : Type u} [LinearOrder A] (hA : Order.IsAronszajnLine A)
     (hΔ : ∀ x y, x ≠ y → deltaA ι x y < nextE E (min (ι x) (ι y))) :
     ¬ HasSouslinSuborder A ↔
       ∀ X ⊆ lineTree ι E, ¬ X.Countable → ∃ X₀ ⊆ X, ¬ X₀.Countable ∧ IsAntichain (· ≤ ·) X₀ := by
-  sorry
+  refine ⟨fun h ↦ ?_, fun h ⟨S, hS⟩ ↦ ?_⟩
+  · -- a Souslin subtree of `T_A` yields a Souslin suborder of `A`
+    sorry
+  · let _ : TopologicalSpace S := Preorder.topology S
+    exact Souslin.not_isSuslinLine_of_antichains hA hE h S hS
 
 /-- Moore 2009, §3, remark after hypothesis (H) (ZFC): if `C` is Countryman and every uncountable
 suborder of `A` contains a copy of `C`, then `A` does not contain a Souslin suborder. -/
