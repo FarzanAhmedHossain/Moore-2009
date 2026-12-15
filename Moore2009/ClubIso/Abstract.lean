@@ -196,10 +196,12 @@ end Defs
 /-! ### The standard hypotheses -/
 
 /-- **Any two normal Aronszajn trees are club isomorphic** (textbook normality, at least two
-immediate successors). This is consistent (Abraham–Shelah; e.g. under PFA); it is not
-formalized here that PFA implies this abstract form (but see `Moore2009.clubIsoHyp_of_pfa` for
-the form used in the proof of Theorem 1.1). Only trees in `Type u` are quantified over; as every
-normal Aronszajn tree has size `ℵ₁` this is no restriction. -/
+immediate successors). This is consistent (Abraham–Shelah); PFA implies it
+(`Moore2009.stdClubIsoHyp_of_pfa`, `Moore2009/ClubIso/StdPFA.lean`, with the variants
+`stdClubIsoHypKMM_of_pfa`, `stdClubIsoHypInf_of_pfa` and the (2′) forms
+`stdClubIsoHyp2_of_pfa`, `stdClubIsoHyp2KMM_of_pfa`, `stdClubIsoHyp2Inf_of_pfa`). Only trees
+in `Type u` are quantified over; as every normal Aronszajn tree has size `ℵ₁` this is no
+restriction. -/
 def StdClubIsoHyp : Prop :=
   ∀ (T T' : Type u) [PartialOrder T] [PartialOrder T'], IsAronszajnTree T → IsNormalTree T →
     IsAronszajnTree T' → IsNormalTree T' → ClubIsomorphic T T'

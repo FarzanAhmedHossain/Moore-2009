@@ -70,7 +70,8 @@ The proof here is split accordingly.
   `MA_ℵ₁`, and `Moore2009.theorem_1_1_basis_clubIso`, `Moore2009.theorem_1_1_clubIso` are
   Theorem 1.1 from `MA_ℵ₁` and `ClubIsoHyp` (which PFA implies, `Moore2009.clubIsoHyp_of_pfa`).
   The textbook statement for abstract trees, `Moore2009.StdClubIsoHyp`, implies `ClubIsoHyp`
-  (`Moore2009.clubIsoHyp_of_std`, `Moore2009/ClubIso/Std.lean`). Theorem 1.1 also follows from
+  (`Moore2009.clubIsoHyp_of_std`, `Moore2009/ClubIso/Std.lean`), and PFA implies it
+  (`Moore2009.stdClubIsoHyp_of_pfa`, `Moore2009/ClubIso/StdPFA.lean`). Theorem 1.1 also follows from
   `MA_ℵ₁` and the weaker (2′) of Krueger–Martinez Mendoza (any two normal Aronszajn trees contain
   normal downwards closed subtrees which are club isomorphic): `Moore2009.ClubIsoHyp2`,
   `Moore2009.theorem_1_1_clubIso2`, and from its abstract form `Moore2009.StdClubIsoHyp2Inf`

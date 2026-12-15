@@ -49,7 +49,7 @@ proof is wrong; the corrected form is proved); **replaced** (explained); **N/A**
 | §1: no uncountable order embeds into C and −C | ZFC | Paper `countable_of_embeds_both` | proved |
 | §1: no one-element basis | ZFC | `Bookkeeping.lean`: `not_exists_one_element_basis` | proved |
 | Theorem 1.1: isomorphism given C ↪ A | MA_ℵ1 | `Thm11.lean`: `theorem_1_1_of_orderEmbedding` | proved |
-| Theorem 1.1: full statement and basis clause | MA_ℵ1 | `ClubIso/Main.lean`: `theorem_1_1_clubIso`, `theorem_1_1_basis_clubIso`, `countrymanOrientation_of_ma_clubIso` (hypothesis `ClubIsoHyp`), `clubIsoHyp_of_pfa`, `clubIsoHyp_iff`; `ClubIso/Std.lean`: `clubIsoHyp_of_std` (textbook hypothesis `StdClubIsoHyp` implies `ClubIsoHyp`); `ClubIso/Weak.lean`, `WeakStd.lean`: `theorem_1_1_clubIso2`, `theorem_1_1_basis_clubIso2` (weaker hypothesis (2′), `ClubIsoHyp2`), `clubIsoHyp2_of_std2Inf`; `Thm11.lean`: `theorem_1_1`, `theorem_1_1_basis` (hypothesis `CountrymanOrientation`), `theorem_1_1_of_pfa`, `countrymanOrientation_of_pfa` | **proved-corrected** (erratum): from MA_ℵ1 + club isomorphism of normal Aronszajn trees (the corrected hypothesis of Polymeris 2026 and Krueger–Martinez Mendoza 2026, after the refutation by Moore–Todorčević 2026 / Polymeris 2026), and under PFA; false as printed (consistently, under MA_ℵ1) |
+| Theorem 1.1: full statement and basis clause | MA_ℵ1 | `ClubIso/Main.lean`: `theorem_1_1_clubIso`, `theorem_1_1_basis_clubIso`, `countrymanOrientation_of_ma_clubIso` (hypothesis `ClubIsoHyp`), `clubIsoHyp_of_pfa`, `clubIsoHyp_iff`; `ClubIso/Std.lean`: `clubIsoHyp_of_std` (textbook hypothesis `StdClubIsoHyp` implies `ClubIsoHyp`); `ClubIso/StdPFA.lean`: `stdClubIsoHyp_of_pfa` (PFA implies `StdClubIsoHyp`; also `stdClubIsoHypKMM_of_pfa`, `stdClubIsoHypInf_of_pfa`, `stdClubIsoHyp2_of_pfa`, `stdClubIsoHyp2KMM_of_pfa`, `stdClubIsoHyp2Inf_of_pfa`); `ClubIso/Weak.lean`, `WeakStd.lean`: `theorem_1_1_clubIso2`, `theorem_1_1_basis_clubIso2` (weaker hypothesis (2′), `ClubIsoHyp2`), `clubIsoHyp2_of_std2Inf`; `Thm11.lean`: `theorem_1_1`, `theorem_1_1_basis` (hypothesis `CountrymanOrientation`), `theorem_1_1_of_pfa`, `countrymanOrientation_of_pfa` | **proved-corrected** (erratum): from MA_ℵ1 + club isomorphism of normal Aronszajn trees (the corrected hypothesis of Polymeris 2026 and Krueger–Martinez Mendoza 2026, after the refutation by Moore–Todorčević 2026 / Polymeris 2026), and under PFA; false as printed (consistently, under MA_ℵ1) |
 | ζ_C, η_C (defs) | — | `MooreZeta`, `MooreEta` | proved (defs) |
 | Theorem 1.2 | PFA | Paper `theorem_1_2` | proved |
 | η_C is Aronszajn | ZFC | Paper `isAronszajnLine_mooreEta` | proved |
@@ -114,9 +114,12 @@ proof is wrong; the corrected form is proved); **replaced** (explained); **N/A**
   (Krueger–Martinez Mendoza, introduction): `ClubIsoHyp2`, `theorem_1_1_clubIso2`,
   `clubIsoHyp2_of_std2Inf`, `theorem_1_1_stdClubIso2` (`StdClubIsoHyp2KMM` is (2′) verbatim;
   `StdClubIsoHyp2`, `StdClubIsoHyp2Inf` are the variants for the other normality conventions).
-  Using (2′) for Theorem 1.1 is a strengthening made in this formalization. Not formalized: that
-  PFA implies the abstract forms (`StdClubIsoHyp` etc.); PFA implies `ClubIsoHyp` and
-  `ClubIsoHyp2` (`clubIsoHyp_of_pfa`, `clubIsoHyp2_of_pfa`).
+  Using (2′) for Theorem 1.1 is a strengthening made in this formalization. PFA implies
+  `ClubIsoHyp` and `ClubIsoHyp2` (`clubIsoHyp_of_pfa`, `clubIsoHyp2_of_pfa`) and all the abstract
+  forms (`ClubIso/StdPFA.lean`: `stdClubIsoHyp_of_pfa`, `stdClubIsoHypKMM_of_pfa`,
+  `stdClubIsoHypInf_of_pfa`, `stdClubIsoHyp2_of_pfa`, `stdClubIsoHyp2KMM_of_pfa`,
+  `stdClubIsoHyp2Inf_of_pfa`), by coding abstract trees as trees of sequences and applying
+  Martinez-Ranero's club isomorphism theorem under PFA.
 - **Standard form** (proof of Lemma 3.4): false for arbitrary uncountable sequences of disjoint
   conditions; true for sequences respecting a club, which is how it is used.
 - **Lemma 3.11**: the printed conclusion is trivially satisfied by `C0 = C`; the proof only

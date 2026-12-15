@@ -31,8 +31,9 @@ of `S ↾ E₀` is level `e α` of `S`; for a club `C`, `e[C]` is a club
 * `Moore2009.exists_aronszajn_normalInf`: infinitely splitting normal Aronszajn trees exist (in
   ZFC), so the abstract hypotheses are not vacuous.
 
-That PFA implies the abstract hypotheses is not formalized here (the form used in the proof of
-Theorem 1.1 follows from PFA by `Moore2009.clubIsoHyp_of_pfa`).
+PFA implies the abstract hypotheses: `Moore2009.stdClubIsoHyp_of_pfa` and its variants, in
+`Moore2009/ClubIso/StdPFA.lean` (the form used in the proof of Theorem 1.1 also follows from PFA
+directly, by `Moore2009.clubIsoHyp_of_pfa`).
 -/
 
 @[expose] public section

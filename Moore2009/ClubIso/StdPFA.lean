@@ -66,7 +66,6 @@ theorem pred_succ_eq_of_psi_eq {s t : T} (hH : H h s = H h t) (he : psi h s = ps
   have h2 := (pred_spec (h := h) (Order.succ_le_of_lt (hH ▸ hγ))).2
   exact code_injOn (h1.trans h2.symm) hv
 
-
 /-- Same-height injectivity, for a rooted Hausdorff `ω₁`-tree. -/
 theorem eq_of_psi_eq (hroot : ∃ r : T, ∀ t, r ≤ t)
     (hhaus : ∀ s t : T, IsSuccLimit (treeHeight h.isSetTheoreticTree s) →
@@ -123,7 +122,7 @@ theorem eq_of_psi_eq (hroot : ∃ r : T, ∀ t, r ≤ t)
       exact hvp.trans_le (hp ▸ hpb)
     exact ⟨key s t hH he v, key t s hH.symm he.symm v⟩
 
-
+/-- `ψ` is injective on a rooted Hausdorff `ω₁`-tree. -/
 theorem psi_injective (hroot : ∃ r : T, ∀ t, r ≤ t)
     (hhaus : ∀ s t : T, IsSuccLimit (treeHeight h.isSetTheoreticTree s) →
       treeHeight h.isSetTheoreticTree s = treeHeight h.isSetTheoreticTree t →
@@ -209,7 +208,7 @@ theorem isPruned_codeTree (habove : ∀ t : T, ¬ {t' | t ≤ t'}.Countable) :
       exact le_of_eq (eq_of_le_of_H_eq h1 le_rfl (by rw [hpH]; exact le_antisymm this hγ)).symm
   exact ⟨psi h (pred h γ t'), ⟨_, rfl⟩, psi_mono htp, by rw [len_psi, hpH]⟩
 
-
+/-- Membership in `T ↾ C` is membership of the height in `C`. -/
 theorem mem_restrictHeights_iff (hT : IsSetTheoreticTree T) {C : Set Omega1.{u}} (t : T) :
     t ∈ restrictHeights hT C ↔ H h t ∈ C := by
   constructor
@@ -262,19 +261,25 @@ theorem stdClubIsoHypKMM_of_pfa (hPFA : Forcing.ProperForcingAxiom.{u}) : StdClu
   exact ⟨hT, hT', E, hE, ⟨(restrictIso hN.exists_root hN.hausdorff hT E).trans
     (F.trans (restrictIso hN'.exists_root hN'.hausdorff hT' E).symm)⟩⟩
 
+/-- **PFA implies `StdClubIsoHyp`**: under PFA, any two textbook-normal Aronszajn trees are club
+isomorphic. -/
 theorem stdClubIsoHyp_of_pfa (hPFA : Forcing.ProperForcingAxiom.{u}) : StdClubIsoHyp.{u} :=
   stdClubIsoHyp_of_kmm (stdClubIsoHypKMM_of_pfa hPFA)
 
+/-- Under PFA, any two infinitely splitting normal Aronszajn trees are club isomorphic. -/
 theorem stdClubIsoHypInf_of_pfa (hPFA : Forcing.ProperForcingAxiom.{u}) : StdClubIsoHypInf.{u} :=
   stdClubIsoHypInf_of_std (stdClubIsoHyp_of_pfa hPFA)
 
+/-- PFA implies (2′) of Krueger–Martinez Mendoza verbatim (`StdClubIsoHyp2KMM`). -/
 theorem stdClubIsoHyp2KMM_of_pfa (hPFA : Forcing.ProperForcingAxiom.{u}) :
     StdClubIsoHyp2KMM.{u} :=
   stdClubIsoHyp2KMM_of_kmm (stdClubIsoHypKMM_of_pfa hPFA)
 
+/-- PFA implies (2′) for textbook-normal trees (`StdClubIsoHyp2`). -/
 theorem stdClubIsoHyp2_of_pfa (hPFA : Forcing.ProperForcingAxiom.{u}) : StdClubIsoHyp2.{u} :=
   stdClubIsoHyp2_of_std (stdClubIsoHyp_of_pfa hPFA)
 
+/-- PFA implies (2′) for infinitely splitting normal trees (`StdClubIsoHyp2Inf`). -/
 theorem stdClubIsoHyp2Inf_of_pfa (hPFA : Forcing.ProperForcingAxiom.{u}) :
     StdClubIsoHyp2Inf.{u} :=
   stdClubIsoHyp2Inf_of_stdInf (stdClubIsoHypInf_of_pfa hPFA)

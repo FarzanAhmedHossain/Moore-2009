@@ -18,6 +18,7 @@ public import Moore2009.NoKurepa
 public import Moore2009.Bookkeeping
 public import Moore2009.ClubIso.Main
 public import Moore2009.ClubIso.WeakStd
+public import Moore2009.ClubIso.StdPFA
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Moore
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Main
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Thm45
@@ -147,7 +148,8 @@ theorem countable_of_embeds_both {C : Type u} [LinearOrder C] (hC : IsCountryman
     variants `StdClubIsoHypInf`, `StdClubIsoHypKMM` for the other normality conventions), and
     `clubIsoHyp_of_std` (also `clubIsoHyp_of_stdInf`, `clubIsoHyp_of_stdKMM`) proves that it
     implies `ClubIsoHyp`; `theorem_1_1_stdClubIso` (in `WeakStd.lean`) is Theorem 1.1 from
-    `MA_ℵ₁` and `StdClubIsoHyp`.
+    `MA_ℵ₁` and `StdClubIsoHyp`. `stdClubIsoHyp_of_pfa` (`StdPFA.lean`): PFA implies
+    `StdClubIsoHyp`; also `stdClubIsoHypKMM_of_pfa`, `stdClubIsoHypInf_of_pfa`.
   - Proved from `MA_ℵ₁` plus the weaker (2′) of Krueger–Martinez Mendoza (any two normal
     Aronszajn trees contain normal downwards closed subtrees which are club isomorphic), a
     strengthening made in this formalization (not stated in the literature for Theorem 1.1), in
@@ -155,7 +157,8 @@ theorem countable_of_embeds_both {C : Type u} [LinearOrder C] (hC : IsCountryman
     (`clubIsoHyp2_of_clubIsoHyp`; abstract forms: `StdClubIsoHyp2KMM` is (2′) verbatim,
     `StdClubIsoHyp2`, `StdClubIsoHyp2Inf` variants, with `clubIsoHyp2_of_std2Inf`);
     `countrymanOrientation_of_ma_clubIso2`, `theorem_1_1_basis_clubIso2`,
-    `theorem_1_1_clubIso2`, `theorem_1_1_stdClubIso2`.
+    `theorem_1_1_clubIso2`, `theorem_1_1_stdClubIso2`. PFA implies the abstract (2′) forms:
+    `stdClubIsoHyp2_of_pfa`, `stdClubIsoHyp2KMM_of_pfa`, `stdClubIsoHyp2Inf_of_pfa`.
   - Proved under PFA, unconditionally: `countrymanOrientation_of_pfa`, `theorem_1_1_of_pfa`.
 * Footnote 1: without "non stationary" Theorem 1.1 fails (Baumgartner [2]): a result of another
   paper, not formalized (N/A).
