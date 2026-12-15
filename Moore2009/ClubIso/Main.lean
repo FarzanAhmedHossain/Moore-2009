@@ -31,6 +31,8 @@ from `MA_ℵ₁` and that hypothesis.
 * `Moore2009.clubIsoHyp_of_pfa`: PFA implies `ClubIsoHyp` (via the MR package's
   `ClubIso.exists_clubIso`); `Moore2009.clubIsoHyp_iff`: the hypothesis is equivalent to club
   isomorphism of any two pruned Aronszajn trees `S, T ⊆ 2^{<ω₁}`.
+* `Moore2009.orientation_of_isClubIso`: `MA_ℵ₁` and a club isomorphism between any tree
+  representations of Countryman lines `C`, `D` give the orientation of `C`, `D`.
 * `Moore2009.countrymanOrientation_of_ma_clubIso`: `MA_ℵ₁` and `ClubIsoHyp` imply the orientation
   lemma.
 * `Moore2009.theorem_1_1_basis_clubIso`, `Moore2009.theorem_1_1_clubIso`: Theorem 1.1 (the basis
@@ -69,20 +71,13 @@ The trees quantified over are `S ↾ E₀` and `T ↾ E₀` for `S, T ⊆ 2^{<ω
 `IsNormalOn S E₀` and `IsNormalOn T E₀`; the conclusion is an order isomorphism
 `S ↾ E ≃o T ↾ E` for a club `E`.
 
-*The standard statement implies this one.* Let `e` enumerate `E₀` increasingly and continuously
-(`e 0 = 0` as `0 ∈ E₀`). Since `S` is a lower set, the predecessors of `s` in `S ↾ E₀` are the
-`s ↾ γ`, `γ ∈ E₀ ∩ len s` (`IsNormalOn.pred_eq`), so level `α` of the tree `S ↾ E₀` is level `e α`
-of `S`. The tree `S ↾ E₀` is a normal Aronszajn tree: it has height `ω₁`
-(`IsNormalOn.nonempty_level`), countable levels and no uncountable branch (`IsATree`), a unique
-root (`IsNormalOn.eq_bot_of_len_eq_bot`), every node has extensions on all higher levels
-(`IsPruned`) and infinitely many, in particular at least two (`IsNormalOn.two_le_succ`),
-immediate successors (`IsNormalOn.infinite_succ`), and nodes on a limit level with the same
-predecessors are equal (`IsNormalOn.hausdorff`). So it is a normal Aronszajn tree for either
-reading of "normal" (`≥ 2` or infinitely many immediate successors). If `S ↾ E₀` and `T ↾ E₀` are
-isomorphic on a club `F` of levels, then `E = e[F]` is a club of `ω₁` and that isomorphism is an
-order isomorphism `S ↾ E ≃o T ↾ E`. The class of trees used here is a subclass of the normal
-Aronszajn trees (binary sequences, one universe, infinite splitting), which only weakens the
-hypothesis; no claim is made that every normal Aronszajn tree has this form.
+*The standard statement implies this one*: `Moore2009.clubIsoHyp_of_std`
+(`Moore2009/ClubIso/Std.lean`) proves that the textbook statement for abstract trees
+(`Moore2009.StdClubIsoHyp`, under any of the usual conventions for normality) implies
+`ClubIsoHyp`: `S ↾ E₀` is an infinitely splitting normal Aronszajn tree whose level `α` is level
+`e α` of `S` (`e` the enumeration of `E₀`), and a club isomorphism of `S ↾ E₀` and `T ↾ E₀` on a
+club `F` of levels is an order isomorphism `S ↾ e[F] ≃o T ↾ e[F]`. The class of trees used here
+is a subclass of the normal Aronszajn trees, which only weakens the hypothesis.
 
 The conclusion is a bare order isomorphism. This is no stronger than the usual notion (a
 height preserving tree embedding of `S ↾ E` onto `T ↾ E`): a strictly monotone, height
@@ -148,16 +143,19 @@ theorem nonempty_orderEmbedding_of_label
     exact hxy
   exact ⟨h.trans (OrderEmbedding.ofStrictMono φ hφ)⟩
 
-/-- **The orientation lemma from `MA_ℵ₁` and `ClubIsoHyp`**: for Countryman lines `C` and `D`,
-one of `C ⊕ D` and `C ⊕ (−D)` is Countryman. -/
-theorem countrymanOrientation_of_ma_clubIso
-    (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u})) (hCI : ClubIsoHyp.{u}) :
-    CountrymanOrientation.{u} := by
-  intro C D _ _ hC hD
-  obtain ⟨RC⟩ := Orient.exists_treeRep hC
-  obtain ⟨RD⟩ := Orient.exists_treeRep hD
-  obtain ⟨E, hE, F, hF⟩ :=
-    hCI.exists_isClubIso RC.isATree RC.isPruned RD.isATree RD.isPruned
+/-- **Orientation from a club isomorphism of representing trees** (`MA_ℵ₁`): if `RC`, `RD` are
+tree representations of the Countryman lines `C`, `D` (any pruned Aronszajn trees with
+tree-monotone labellings; the labels need not cover `C` or `D`) and `F` is a club isomorphism
+`RC.T ↾ E → RD.T ↾ E`, then one of `C ⊕ D`, `C ⊕ (−D)` is Countryman. The argument produces an
+uncountable set of nodes on which the labels give an increasing (or decreasing) partial map
+`C → D`, and `nonempty_orderEmbedding_of_label` (minimality of `C`) turns it into an embedding
+of `C` (no Countryman property of the labelled suborders is needed). -/
+theorem orientation_of_isClubIso
+    (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u}))
+    {C D : Type u} [LinearOrder C] [LinearOrder D] (hC : IsCountryman C) (hD : IsCountryman D)
+    (RC : Orient.TreeRep C) (RD : Orient.TreeRep D) {E : Set Omega1.{u}} (hE : IsClub E)
+    {F : Node.{u} Bool → Node.{u} Bool} (hF : BasisN.IsClubIso RC.T RD.T E F) :
+    IsCountryman (C ⊕ₗ D) ∨ IsCountryman (C ⊕ₗ Dᵒᵈ) := by
   have h1 : Orient.MonoLabel (Orient.clubSet RC.T E) RC.ext :=
     RC.monoLabel.mono Orient.clubSet_subset
   have h2 : Orient.MonoLabel (Orient.clubSet RC.T E) (RD.ext ∘ F) :=
@@ -190,6 +188,18 @@ theorem countrymanOrientation_of_ma_clubIso
           exact absurd h (lt_irrefl _)
         exact OrderDual.toDual_lt_toDual.mpr ((hZ w hw w' hw' hne).mp h)
     exact Or.inr (isCountryman_sumLex_of_orderEmbedding hD.orderDual f)
+
+/-- **The orientation lemma from `MA_ℵ₁` and `ClubIsoHyp`**: for Countryman lines `C` and `D`,
+one of `C ⊕ D` and `C ⊕ (−D)` is Countryman. -/
+theorem countrymanOrientation_of_ma_clubIso
+    (hMA : Cardinal.MartinsAxiom (Cardinal.aleph 1 : Cardinal.{u})) (hCI : ClubIsoHyp.{u}) :
+    CountrymanOrientation.{u} := by
+  intro C D _ _ hC hD
+  obtain ⟨RC⟩ := Orient.exists_treeRep hC
+  obtain ⟨RD⟩ := Orient.exists_treeRep hD
+  obtain ⟨E, hE, F, hF⟩ :=
+    hCI.exists_isClubIso RC.isATree RC.isPruned RD.isATree RD.isPruned
+  exact orientation_of_isClubIso hMA hC hD RC RD hE hF
 
 /-- **Theorem 1.1, basis clause** (Moore 2009), from `MA_ℵ₁` and `ClubIsoHyp`: for Countryman
 lines `C` and `D`, `C` or `−C` embeds into `D`. -/

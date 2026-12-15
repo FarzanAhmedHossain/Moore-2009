@@ -135,6 +135,11 @@ structure TreeRep (C : Type u) [LinearOrder C] where
   isPruned : IsPruned T
   monoLabel : MonoLabel T ext
 
+/-- Restrict a tree representation to a pruned Aronszajn subtree `S ⊆ T` (same labelling). -/
+def TreeRep.restrict {C : Type u} [LinearOrder C] (R : TreeRep C) (S : Set (Node.{u} Bool))
+    (hS : S ⊆ R.T) (hA : IsATree S) (hP : IsPruned S) : TreeRep C :=
+  ⟨S, R.ext, hA, hP, R.monoLabel.mono hS⟩
+
 /-- Every Countryman line has a tree representation: the pruned part of Moore's tree `T_C` of
 the sequences of `C`, a node being labelled by a point of `C` whose node extends it. -/
 theorem exists_treeRep {C : Type u} [LinearOrder C] (hC : IsCountryman C) :
