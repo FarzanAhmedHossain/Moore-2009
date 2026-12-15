@@ -72,6 +72,40 @@ theorem etaLevel_mono : Monotone (etaLevel C) :=
 theorem iUnion_etaLevel : ⋃ N, etaLevel C N = Set.univ :=
   Set.eq_univ_of_forall fun f ↦ Set.mem_iUnion.mpr f.2
 
+/-- Restriction of a level-`N` sequence to its first `N` coordinates. -/
+def etaLevelRestrict (N : ℕ) (x : etaLevel C N) : Lex (Fin N → MooreZeta C) :=
+  toLex fun i ↦ ofLex x.1.1 i
+
+/-- Every finite sequence in `ζ_C^N` extends by zeros to an element of the `N`-th level. -/
+theorem etaLevelRestrict_surjective (N : ℕ) : Function.Surjective (etaLevelRestrict C N) := by
+  intro g
+  let f : Lex (ℕ → MooreZeta C) :=
+    toLex fun n ↦ if h : n < N then ofLex g ⟨n, h⟩ else MooreZeta.zero C
+  have hf : ∀ n, N ≤ n → ofLex f n = MooreZeta.zero C := fun n hn ↦ by
+    simp [f, show ¬ n < N by omega]
+  refine ⟨⟨⟨f, N, hf⟩, hf⟩, ?_⟩
+  apply toLex.symm.injective
+  funext i
+  simp [etaLevelRestrict, f]
+
+/-- Restriction to the first `N` coordinates is strictly monotone on the `N`-th level: two
+sequences of the level first differ below `N`. -/
+theorem etaLevelRestrict_strictMono [LinearOrder C] (N : ℕ) :
+    StrictMono (etaLevelRestrict C N) := by
+  intro x y hxy
+  obtain ⟨i, hlt, hi⟩ := MooreEta.lt_iff.mp (show x.1 < y.1 from hxy)
+  have hiN : i < N := by
+    by_contra h
+    push Not at h
+    rw [x.2 i h, y.2 i h] at hi
+    exact lt_irrefl _ hi
+  exact ⟨⟨i, hiN⟩, fun j hj ↦ hlt j hj, hi⟩
+
+/-- The order isomorphism between the `N`-th level of `η_C` and `ζ_C^N`. -/
+noncomputable def etaLevelOrderIso [LinearOrder C] (N : ℕ) :
+    etaLevel C N ≃o Lex (Fin N → MooreZeta C) :=
+  (etaLevelRestrict_strictMono C N).orderIsoOfSurjective _ (etaLevelRestrict_surjective C N)
+
 /-- The abstract of Moore 2009: `η_C` is the direct limit of the finite lexicographic powers
 `ζ_C^N`. The `N`-th level of `η_C` is isomorphic to `ζ_C^N` (lexicographic order), and the
 isomorphisms can be chosen compatibly with the inclusions `etaLevel C N ⊆ etaLevel C (N + 1)`
@@ -81,7 +115,13 @@ theorem exists_etaLevel_orderIso [LinearOrder C] :
       ∀ N (x : etaLevel C N),
         ofLex (e (N + 1) ⟨x.1, etaLevel_mono C (Nat.le_succ N) x.2⟩) =
           Fin.snoc (α := fun _ ↦ MooreZeta C) (ofLex (e N x)) (MooreZeta.zero C) := by
-  sorry
+  refine ⟨etaLevelOrderIso C, fun N x ↦ ?_⟩
+  funext i
+  refine Fin.lastCases ?_ (fun j ↦ ?_) i
+  · simp only [Fin.snoc_last]
+    exact x.2 N le_rfl
+  · simp only [Fin.snoc_castSucc]
+    rfl
 
 end Eta
 
