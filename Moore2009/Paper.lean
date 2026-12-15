@@ -17,6 +17,7 @@ public import Moore2009.Lemma311
 public import Moore2009.NoKurepa
 public import Moore2009.Bookkeeping
 public import Moore2009.ClubIso.Main
+public import Moore2009.ClubIso.WeakStd
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Moore
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Main
 public import Papers.martinez_ranero_wqo_aronszajn_lines_2011.Thm45
@@ -49,7 +50,9 @@ theorem, claim and remark of the paper, in the order of the paper, and for each 
 Everything in the import closure of this module is free of `sorry`. The orientation lemma
 behind Theorem 1.1 is consistently false under `MA_ℵ₁` (see the Theorem 1.1 entry), so Theorem
 1.1 as printed is not provable; it is proved from `MA_ℵ₁` plus club isomorphism of normal
-Aronszajn trees (`Moore2009.ClubIsoHyp`, `Moore2009.theorem_1_1_clubIso`).
+Aronszajn trees (`Moore2009.ClubIsoHyp`, `Moore2009.theorem_1_1_clubIso`; the textbook form of
+the hypothesis implies `ClubIsoHyp` by `Moore2009.clubIsoHyp_of_std`), and also from `MA_ℵ₁` plus
+the weaker (2′) of Krueger–Martinez Mendoza (`Moore2009.theorem_1_1_clubIso2`).
 
 ## Conventions (bridges to the MR package and PaperLib)
 
@@ -139,6 +142,20 @@ theorem countable_of_embeds_both {C : Type u} [LinearOrder C] (hC : IsCountryman
     `theorem_1_1_basis_clubIso`, `theorem_1_1_clubIso` give Theorem 1.1 (both clauses).
     `clubIsoHyp_of_pfa`: PFA implies `ClubIsoHyp`; `clubIsoHyp_iff`: it is equivalent to club
     isomorphism of any two pruned Aronszajn trees `S, T ⊆ 2^{<ω₁}`.
+    Fidelity (`Moore2009/ClubIso/Abstract.lean`, `Std.lean`): `StdClubIsoHyp` is the textbook
+    statement for abstract trees (with `IsNormalTree`, `IsAronszajnTree`, `ClubIsomorphic`;
+    variants `StdClubIsoHypInf`, `StdClubIsoHypKMM` for the other normality conventions), and
+    `clubIsoHyp_of_std` (also `clubIsoHyp_of_stdInf`, `clubIsoHyp_of_stdKMM`) proves that it
+    implies `ClubIsoHyp`; `theorem_1_1_stdClubIso` (in `WeakStd.lean`) is Theorem 1.1 from
+    `MA_ℵ₁` and `StdClubIsoHyp`.
+  - Proved from `MA_ℵ₁` plus the weaker (2′) of Krueger–Martinez Mendoza (any two normal
+    Aronszajn trees contain normal downwards closed subtrees which are club isomorphic), a
+    strengthening made in this formalization (not stated in the literature for Theorem 1.1), in
+    `Moore2009/ClubIso/Weak.lean`, `WeakStd.lean`: the hypothesis is `ClubIsoHyp2`
+    (`clubIsoHyp2_of_clubIsoHyp`; abstract forms: `StdClubIsoHyp2KMM` is (2′) verbatim,
+    `StdClubIsoHyp2`, `StdClubIsoHyp2Inf` variants, with `clubIsoHyp2_of_std2Inf`);
+    `countrymanOrientation_of_ma_clubIso2`, `theorem_1_1_basis_clubIso2`,
+    `theorem_1_1_clubIso2`, `theorem_1_1_stdClubIso2`.
   - Proved under PFA, unconditionally: `countrymanOrientation_of_pfa`, `theorem_1_1_of_pfa`.
 * Footnote 1: without "non stationary" Theorem 1.1 fails (Baumgartner [2]): a result of another
   paper, not formalized (N/A).

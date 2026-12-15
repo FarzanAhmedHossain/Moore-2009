@@ -38,6 +38,13 @@ from `MA_ℵ₁` and that hypothesis.
 * `Moore2009.theorem_1_1_basis_clubIso`, `Moore2009.theorem_1_1_clubIso`: Theorem 1.1 (the basis
   clause and the isomorphism form) from `MA_ℵ₁` and `ClubIsoHyp`.
 
+That the textbook statement for abstract trees (`Moore2009.StdClubIsoHyp`) implies `ClubIsoHyp`
+is proved in `Moore2009/ClubIso/Std.lean` (`Moore2009.clubIsoHyp_of_std`). Theorem 1.1 from
+`MA_ℵ₁` and the weaker (2′) of Krueger–Martinez Mendoza (`Moore2009.ClubIsoHyp2`) is in
+`Moore2009/ClubIso/Weak.lean` and `Moore2009/ClubIso/WeakStd.lean`
+(`Moore2009.theorem_1_1_clubIso2`, `Moore2009.theorem_1_1_stdClubIso2`); this is a strengthening
+made in this formalization.
+
 ## Proof of the orientation lemma
 
 The argument was written for this formalization. Represent `C` and `D` by pruned Aronszajn trees

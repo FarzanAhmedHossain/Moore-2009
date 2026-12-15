@@ -12,13 +12,14 @@ public import Moore2009.ClubIso.Main
 
 J. Krueger and E. Martinez Mendoza (arXiv:2607.23757, introduction, statement (2′)) consider the
 weakening of "any two normal Aronszajn trees are club isomorphic" to "any two normal Aronszajn
-trees contain normal downwards closed subtrees which are club isomorphic". They use it for the
-implication from the club isomorphism statement to Shelah's conjecture, not for Moore's
-Theorem 1.1. This file shows that the weakening also suffices, together with `MA_ℵ₁`, for the
-orientation lemma and hence for Theorem 1.1. This is a mild strengthening of
+trees contain normal downwards closed subtrees which are club isomorphic". They use it, together
+with (1′), in place of `MA_ℵ₁` and (2) for the implication from CAT to Shelah's conjecture, not
+for Moore's Theorem 1.1. This file shows that the weakening also suffices, together with
+`MA_ℵ₁`, for the orientation lemma and hence for Theorem 1.1. This is a mild strengthening of
 `Moore2009.theorem_1_1_clubIso` made in this formalization; it is not stated in the literature.
-(Krueger–Martinez Mendoza note that (2′) is consistent with CH; our theorems still assume
-`MA_ℵ₁`, and nothing is claimed about Theorem 1.1 under CH.)
+(Krueger–Martinez Mendoza report that Abraham–Shelah pointed out, without proof, that (2′) is
+consistent with CH; our theorems still assume `MA_ℵ₁`, and nothing is claimed about Theorem 1.1
+under CH.)
 
 ## Main declarations
 
@@ -66,7 +67,8 @@ The subtrees are given as `S' ⊆ S`, `T' ⊆ T` which are lower sets, uncountab
 levels and no uncountable chain (`IsATree`) and pruned, and the conclusion is an order
 isomorphism `S' ↾ E ≃o T' ↾ E` for a club `E`. Krueger–Martinez Mendoza (arXiv:2607.23757,
 introduction, (2′)) ask the subtrees to be normal; here less is asked of them (no splitting and
-no root or limit-level condition relative to `E₀`), which only weakens the hypothesis. That the
+no root or limit-level condition relative to `E₀`), which only weakens the hypothesis (such
+subtrees are in any case normal on some common club, `Moore2009.exists_isNormalOn₂`). That the
 abstract (2′) implies this statement is `Moore2009.clubIsoHyp2_of_std2Inf`. -/
 def ClubIsoHyp2 : Prop :=
   ∀ ⦃S T : Set (Node.{u} Bool)⦄ ⦃E₀ : Set Omega1.{u}⦄, IsNormalOn S E₀ → IsNormalOn T E₀ →
@@ -106,13 +108,6 @@ theorem clubIsoHyp2_iff : ClubIsoHyp2.{u} ↔
     h hN.isATree hN.isPruned hN'.isATree hN'.isPruned⟩
   obtain ⟨E₀, hNS, hNT⟩ := exists_isNormalOn₂ hS hSp hT hTp
   exact h hNS hNT
-
-/-- The subtrees given by `ClubIsoHyp2` are themselves normal on some common club `E₀'` (in
-general different from `E₀`). -/
-theorem ClubIsoHyp2.exists_isNormalOn {S' T' : Set (Node.{u} Bool)} (hSa : IsATree S')
-    (hSp : IsPruned S') (hTa : IsATree T') (hTp : IsPruned T') :
-    ∃ E₀' : Set Omega1.{u}, IsNormalOn S' E₀' ∧ IsNormalOn T' E₀' :=
-  exists_isNormalOn₂ hSa hSp hTa hTp
 
 /-- **The orientation lemma from `MA_ℵ₁` and `ClubIsoHyp2`**: for Countryman lines `C` and `D`,
 one of `C ⊕ D` and `C ⊕ (−D)` is Countryman. (A strengthening of

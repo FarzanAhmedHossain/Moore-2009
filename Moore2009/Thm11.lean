@@ -69,6 +69,14 @@ The proof here is split accordingly.
   `Moore2009.countrymanOrientation_of_ma_clubIso` proves the orientation lemma from it and
   `MA_ℵ₁`, and `Moore2009.theorem_1_1_basis_clubIso`, `Moore2009.theorem_1_1_clubIso` are
   Theorem 1.1 from `MA_ℵ₁` and `ClubIsoHyp` (which PFA implies, `Moore2009.clubIsoHyp_of_pfa`).
+  The textbook statement for abstract trees, `Moore2009.StdClubIsoHyp`, implies `ClubIsoHyp`
+  (`Moore2009.clubIsoHyp_of_std`, `Moore2009/ClubIso/Std.lean`). Theorem 1.1 also follows from
+  `MA_ℵ₁` and the weaker (2′) of Krueger–Martinez Mendoza (any two normal Aronszajn trees contain
+  normal downwards closed subtrees which are club isomorphic): `Moore2009.ClubIsoHyp2`,
+  `Moore2009.theorem_1_1_clubIso2`, and from its abstract form `Moore2009.StdClubIsoHyp2Inf`
+  (implied by `Moore2009.StdClubIsoHyp2KMM`, which is (2′) verbatim),
+  `Moore2009.theorem_1_1_stdClubIso2` (`Moore2009/ClubIso/Weak.lean`, `WeakStd.lean`). Using
+  (2′) for Theorem 1.1 is a strengthening made in this formalization.
 
 * `Moore2009.CountrymanOrientation`: the orientation lemma, as a proposition;
   `Moore2009.countrymanOrientation_of_pfa`: it holds under PFA.

@@ -10,11 +10,11 @@ public import Moore2009.Kurepa.Normalize
 /-!
 # Normal Aronszajn trees and club isomorphism, abstractly
 
-The textbook notions (Jech, *Set Theory*, Def. 9.8 and §9; Kunen, *Set Theory*, II.5;
-Todorčević, *Partitioning pairs of countable ordinals*, and Moore–Todorčević, arXiv:2610.05574,
-§2), for an arbitrary partial order `T : Type u`, reusing PaperLib's set-theoretic trees
-(`Order.IsSetTheoreticTree`: the predecessors of every node are well ordered), heights
-(`Order.treeHeight`: the order type of the predecessors) and `ω₁`-trees (`Order.IsOmega1Tree`:
+The textbook notions (see e.g. Jech, *Set Theory*, §9; Todorčević, *Partitioning pairs of
+countable ordinals*; Moore–Todorčević, arXiv:2610.05574, §2), for an arbitrary partial order
+`T : Type u`, reusing PaperLib's set-theoretic trees (`Order.IsSetTheoreticTree`: the
+predecessors of every node are well ordered), heights (`Order.treeHeight`: the order type of the
+predecessors) and `ω₁`-trees (`Order.IsOmega1Tree`:
 every level below `ω₁` is nonempty and countable, level `ω₁` is empty).
 
 * `Moore2009.restrictHeights hT C`: the restriction `T ↾ C` of a tree to the levels in
@@ -22,18 +22,20 @@ every level below `ω₁` is nonempty and countable, level `ω₁` is empty).
   `Moore2009.Kurepa.OmegaOneTree.ofΩ`).
 * `Moore2009.IsAronszajnTree`: an `ω₁`-tree without uncountable chains (equivalently, without
   uncountable branches: a branch is a maximal chain, and every chain lies in one).
-* Normality, in the three conventions of the literature:
-  `Moore2009.IsNormalTree` (Jech, Kunen: a root, extensions on every higher level, at least two
-  immediate successors, Hausdorff at limit levels), `Moore2009.IsNormalTreeInf` (Todorčević:
-  infinitely many immediate successors), and `Moore2009.IsNormalTreeKMM` (Krueger–Martinez
-  Mendoza, arXiv:2607.23757, §1: a root, incomparable elements above every element, Hausdorff,
+* Normality; conventions vary in the literature, so three are given:
+  `Moore2009.IsNormalTree` (a root, extensions on every higher level, at least two immediate
+  successors, Hausdorff at limit levels), `Moore2009.IsNormalTreeInf` (the same with infinitely
+  many immediate successors), and `Moore2009.IsNormalTreeKMM` (Krueger–Martinez
+  Mendoza, arXiv:2607.23757, §2: a root, incomparable elements above every element, Hausdorff,
   uncountably many elements above every element). `IsNormalTreeInf → IsNormalTree →
   IsNormalTreeKMM` (`IsNormalTreeInf.isNormalTree`, `IsNormalTree.isNormalTreeKMM`).
 * `Moore2009.ClubIsomorphic T T'`: `T ↾ C ≃o T' ↾ C` for some club `C ⊆ ω₁`.
 * The standard hypotheses "any two normal Aronszajn trees are club isomorphic"
   (`Moore2009.StdClubIsoHyp`, `…Inf`, `…KMM`) and Krueger–Martinez Mendoza's (2′) "any two normal
   Aronszajn trees contain normal downwards closed subtrees which are club isomorphic"
-  (`Moore2009.StdClubIsoHyp2`, `…Inf`, `…KMM`), with the implications between them.
+  (`Moore2009.StdClubIsoHyp2KMM` is (2′) verbatim, with all trees normal in their sense;
+  `Moore2009.StdClubIsoHyp2` and `…Inf` take textbook resp. infinitely splitting normal input
+  trees), with the implications between them.
 
 The narrower the class of normal trees quantified over, the weaker the hypothesis. The bridges to
 the trees of sequences used in the proof of Theorem 1.1 (`Moore2009/ClubIso/Std.lean`,
@@ -151,10 +153,11 @@ chains. (Equivalently, without uncountable branches.) -/
 def IsAronszajnTree (T : Type u) [PartialOrder T] : Prop :=
   IsOmega1Tree T ∧ ∀ c : Set T, IsTreeChain c → c.Countable
 
-/-- A **normal** `ω₁`-tree (Jech §9, Kunen II.5): it has a root, every node has extensions on
-every higher level below `ω₁`, every node has at least two immediate successors (`t ⋖ t'`:
-`t < t'` with nothing in between), and two nodes of the same limit height with the same
-predecessors are equal. -/
+/-- A **normal** `ω₁`-tree (one common convention; others ask for infinitely many immediate
+successors, `Moore2009.IsNormalTreeInf`, or are broader, `Moore2009.IsNormalTreeKMM`): it has a
+root, every node has extensions on every higher level below `ω₁`, every node has at least two
+immediate successors (`t ⋖ t'`: `t < t'` with nothing in between), and two nodes of the same
+limit height with the same predecessors are equal. -/
 structure IsNormalTree (T : Type u) [PartialOrder T] : Prop where
   isOmega1Tree : IsOmega1Tree T
   exists_root : ∃ r : T, ∀ t, r ≤ t
@@ -165,12 +168,12 @@ structure IsNormalTree (T : Type u) [PartialOrder T] : Prop where
     treeHeight isOmega1Tree.isSetTheoreticTree s = treeHeight isOmega1Tree.isSetTheoreticTree t →
     (∀ v, v < s ↔ v < t) → s = t
 
-/-- A normal tree in which every node has infinitely many immediate successors (Todorčević's
-convention). -/
+/-- A normal tree in which every node has infinitely many immediate successors (the convention
+of some authors, e.g. in the theory of club isomorphisms of Aronszajn trees). -/
 def IsNormalTreeInf (T : Type u) [PartialOrder T] : Prop :=
   IsNormalTree T ∧ ∀ t : T, {t' | t ⋖ t'}.Infinite
 
-/-- A normal `ω₁`-tree in the sense of Krueger–Martinez Mendoza (arXiv:2607.23757, §1): it has a
+/-- A normal `ω₁`-tree in the sense of Krueger–Martinez Mendoza (arXiv:2607.23757, §2): it has a
 root, every element has incomparable elements above it, it is Hausdorff, and every element has
 uncountably many elements above it. -/
 structure IsNormalTreeKMM (T : Type u) [PartialOrder T] : Prop where
@@ -193,7 +196,7 @@ end Defs
 /-! ### The standard hypotheses -/
 
 /-- **Any two normal Aronszajn trees are club isomorphic** (textbook normality, at least two
-immediate successors). This is consistent (Abraham–Shelah: it follows from PFA); it is not
+immediate successors). This is consistent (Abraham–Shelah; e.g. under PFA); it is not
 formalized here that PFA implies this abstract form (but see `Moore2009.clubIsoHyp_of_pfa` for
 the form used in the proof of Theorem 1.1). Only trees in `Type u` are quantified over; as every
 normal Aronszajn tree has size `ℵ₁` this is no restriction. -/
@@ -201,8 +204,8 @@ def StdClubIsoHyp : Prop :=
   ∀ (T T' : Type u) [PartialOrder T] [PartialOrder T'], IsAronszajnTree T → IsNormalTree T →
     IsAronszajnTree T' → IsNormalTree T' → ClubIsomorphic T T'
 
-/-- `StdClubIsoHyp` for infinitely splitting normal trees (Todorčević's convention); the weakest
-form. -/
+/-- `StdClubIsoHyp` for infinitely splitting normal trees; the weakest form (the narrowest
+class of trees). -/
 def StdClubIsoHypInf : Prop :=
   ∀ (T T' : Type u) [PartialOrder T] [PartialOrder T'], IsAronszajnTree T → IsNormalTreeInf T →
     IsAronszajnTree T' → IsNormalTreeInf T' → ClubIsomorphic T T'
@@ -213,7 +216,7 @@ def StdClubIsoHypKMM : Prop :=
   ∀ (T T' : Type u) [PartialOrder T] [PartialOrder T'], IsAronszajnTree T → IsNormalTreeKMM T →
     IsAronszajnTree T' → IsNormalTreeKMM T' → ClubIsomorphic T T'
 
-/-- **(2′)** of Krueger–Martinez Mendoza (arXiv:2607.23757, introduction): any two normal
+/-- **(2′)** of Krueger–Martinez Mendoza (arXiv:2607.23757, introduction), verbatim: any two normal
 Aronszajn trees contain normal downwards closed subtrees which are club isomorphic; here all
 trees are normal in their sense. (The subtrees are automatically Aronszajn and uncountable.) -/
 def StdClubIsoHyp2KMM : Prop :=
@@ -231,7 +234,9 @@ def StdClubIsoHyp2 : Prop :=
         IsNormalTreeKMM U ∧ IsNormalTreeKMM U' ∧ ClubIsomorphic U U'
 
 /-- (2′) in its weakest form: for infinitely splitting normal trees, with subtrees normal in the
-broadest sense. It is implied by (2′) under each of the three conventions for normality. -/
+broadest sense. Because the subtrees are only asked to be normal in the broadest sense
+(Krueger–Martinez Mendoza's), it is implied by (2′) under each of the three conventions for
+normality (`Moore2009.stdClubIsoHyp2_of_kmm`, `Moore2009.stdClubIsoHyp2Inf_of_std2`). -/
 def StdClubIsoHyp2Inf : Prop :=
   ∀ (T T' : Type u) [PartialOrder T] [PartialOrder T'], IsAronszajnTree T → IsNormalTreeInf T →
     IsAronszajnTree T' → IsNormalTreeInf T' →
