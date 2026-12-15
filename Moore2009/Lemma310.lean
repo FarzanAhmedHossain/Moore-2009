@@ -61,6 +61,30 @@ theorem lemma_3_10_dom (hA : Order.IsAronszajnLine A) (hC : Order.IsAronszajnLin
   exact ⟨E₀, hE₀, fun E hEE₀ hE a ↦
     isDenseSet_domSet hE (fun ε hε ↦ hE₀P (hEE₀ hε)) hcomp hd a⟩
 
+/-- Swapping the coordinates of a condition: the graph of `q⁻¹`, a condition of the poset for
+the pair `(C, A)` (the order condition and respect are symmetric in the two lines). -/
+def swapCond {ιA : A ≃ Omega1.{u}} {ιC : C ≃ Omega1.{u}} {E : Set Omega1.{u}}
+    (q : RespCond ιA ιC E) : RespCond ιC ιA E where
+  graph := q.graph.map (Equiv.prodComm A C).toEmbedding
+  orderCond := by
+    intro p hp p' hp'
+    simp only [Finset.mem_map_equiv, Equiv.prodComm_symm, Equiv.prodComm_apply] at hp hp'
+    exact (q.orderCond _ hp _ hp').symm
+  respects := by
+    intro ε hε
+    obtain ⟨h1, h2⟩ := q.respects ε hε
+    refine ⟨fun p hp ↦ ?_, fun p hp p' hp' hne ↦ ?_⟩
+    · simp only [Finset.mem_map_equiv, Equiv.prodComm_symm, Equiv.prodComm_apply] at hp
+      exact (h1 _ hp).symm
+    · simp only [Finset.mem_map_equiv, Equiv.prodComm_symm, Equiv.prodComm_apply] at hp hp'
+      have hne' : p.2 ≠ p'.2 := fun h ↦ hne (q.orderCond.eq_of_eq hp hp' h)
+      exact (h2 _ hp _ hp' hne').symm
+
+theorem mem_swapCond_graph {ιA : A ≃ Omega1.{u}} {ιC : C ≃ Omega1.{u}}
+    {E : Set Omega1.{u}} (q : RespCond ιA ιC E) (p : C × A) :
+    p ∈ (swapCond q).graph ↔ p.swap ∈ q.graph := by
+  simp [swapCond, Finset.mem_map_equiv]
+
 /-- **Lemma 3.10**, second half (Moore 2009; ZFC): if `A`, `C` are Aronszajn lines and `A` is non
 stationary and `ℵ₁`-dense, then there is a club `E₀` such that for every club `E ⊆ E₀` and every
 `β ∈ C`, the set `R_β` of conditions of `Q = RespCond ιA ιC E` with `β` in their range is
@@ -70,7 +94,16 @@ theorem lemma_3_10_range (hA : Order.IsAronszajnLine A) (hC : Order.IsAronszajnL
     (hd : IsAleph1Dense A) :
     ∃ E₀ : Set Omega1.{u}, IsClub E₀ ∧ ∀ E ⊆ E₀, IsClub E →
       ∀ c : C, Order.IsDenseSet (rangeSet ιA ιC E c) := by
-  sorry
+  obtain ⟨Afil, hfc, hfm, hfl, hfu, hcomp⟩ := hns
+  obtain ⟨E₀, hE₀, hE₀P⟩ := (clubMany_isGood ιC ιA Afil hC hA hd hfc hfm hfl hfu).exists_club
+  refine ⟨E₀, hE₀, fun E hEE₀ hE c ↦ Order.isDenseSet_iff.mpr fun q ↦ ?_⟩
+  obtain ⟨r, ⟨a, ha⟩, hr⟩ :=
+    Order.isDenseSet_iff.mp (isDenseSet_domSet hE (fun ε hε ↦ hE₀P (hEE₀ hε)) hcomp hd c)
+      (swapCond q)
+  refine ⟨swapCond r, ⟨a, (mem_swapCond_graph r _).mpr ha⟩,
+    RespCond.le_iff.mpr fun p hp ↦ ?_⟩
+  rw [mem_swapCond_graph]
+  exact RespCond.le_iff.mp hr ((mem_swapCond_graph q _).mpr (by simpa using hp))
 
 /-- **Lemma 3.10** (Moore 2009; ZFC), both halves for one club: if `A`, `C` are Aronszajn lines,
 there is a club `E₀` such that for every club `E ⊆ E₀`, in `Q = RespCond ιA ιC E`:
